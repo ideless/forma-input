@@ -1,0 +1,2019 @@
+sqrt		+
+frac
+power			^
+index			_
+inline-diagram inline-drawing
+exclam	!
+# octothorpe	#
+$ mathdollar	$
+% percent	%
+& ampersand	&
+lparen	(
+rparen	)
+*	*
+plus	+
+comma	,
+period	.
+mathslash	/
+mathcolon	:
+semicolon	;
+less	<
+equal	=
+greater	>
+question	?
+atsign	@
+lbrack	[
+backslash	\
+rbrack	]
+lbrace	{
+{ lbrace	{
+vert	|
+rbrace	}
+} rbrace	}
+sptilde	~
+~
+cent	¢
+pounds sterling	£
+yen	¥
+spddot	¨
+neg	¬
+circledR	®
+pm	±		+-
+Micro	µ
+cdotp	·
+times	×
+eth matheth	ð
+div	÷		:- or -:
+imath	ı
+Zbar	Ƶ
+jmath	ȷ
+grave
+acute
+hat
+tilde
+bar
+overline
+breve
+dot
+ddot
+ovhook
+ring
+mathring ocirc
+check
+candra
+oturnedcomma
+ocommatopright
+droang
+utilde wideutilde
+underbar
+underline
+not
+upAlpha	Α
+upBeta	Β
+upGamma	Γ
+upDelta	Δ
+upEpsilon	Ε
+upZeta	Ζ
+upEta	Η
+upTheta	Θ
+upIota	Ι
+upKappa	Κ
+upLambda	Λ
+upMu	Μ
+upNu	Ν
+upXi	Ξ
+upOmicron	Ο
+upPi	Π
+upRho	Ρ
+upSigma	Σ
+upTau	Τ
+upUpsilon	Υ
+upPhi	Φ
+upChi	Χ
+upPsi	Ψ
+upOmega	Ω
+upalpha	α
+upbeta	β
+upgamma	γ
+updelta	δ
+upvarepsilon	ε
+upzeta	ζ
+upeta	η
+uptheta	θ
+upiota	ι
+upkappa	κ
+uplambda	λ
+upmu	μ
+upnu	ν
+upxi	ξ
+upomicron	ο
+uppi	π
+uprho	ρ
+upvarsigma	ς
+upsigma	σ
+uptau	τ
+upupsilon	υ
+upvarphi	φ
+upchi	χ
+uppsi	ψ
+upomega	ω
+varbeta upvarbeta	ϐ
+upvartheta	ϑ
+upUpsilon	ϒ
+upphi	ϕ
+upvarpi	ϖ
+Qoppa upoldKoppa	Ϙ
+qoppa upoldkoppa	ϙ
+Stigma upStigma	Ϛ
+stigma upstigma	ϛ
+Digamma upDigamma	Ϝ
+digamma updigamma	ϝ
+Koppa upKoppa	Ϟ
+koppa upkoppa	ϟ
+Sampi upSampi	Ϡ
+sampi upsampi	ϡ
+upvarkappa	ϰ
+upvarrho	ϱ
+upvarTheta	ϴ
+upepsilon	ϵ
+backepsilon upbackepsilon	϶
+quad
+figurespace
+thinspace
+hairspace
+horizbar	―
+| Vert	‖
+twolowline	‗
+dagger	†
+ddagger	‡
+smblkcircle	•
+enleadertwodots	‥
+ldots unicodeellipsis	…
+prime	′
+second dprime	″
+third trprime	‴
+backprime	‵
+backdprime	‶
+backtrprime	‷
+caretinsert	‸
+Exclam	‼
+cat tieconcat	⁀
+hyphenbullet	⁃
+fracslash	⁄
+Question	⁇
+closure	⁐
+fourth qprime	⁗
+:
+euro	€
+lvec leftharpoonaccent
+vertoverlay
+overleftarrow
+dddot
+ddddot
+enclosecircle
+enclosesquare
+enclosediamond
+overleftrightarrow
+enclosetriangle
+annuity
+threeunderdot
+widebridgeabove
+underrightharpoondown
+underleftharpoondown
+underleftarrow
+underrightarrow
+asteraccent
+Euler Eulerconst	ℇ
+Planckconst	ℎ
+hbar	ℏ
+Im	ℑ
+ell	ℓ
+wp	℘
+Re	ℜ
+tcohm	Ω
+mho	℧
+turnediota	℩
+Angstroem Angstrom	Å
+Finv	Ⅎ
+aleph	ℵ
+beth	ℶ
+gimel	ℷ
+daleth	ℸ
+Game	⅁
+sansLturned	⅂
+sansLmirrored	⅃
+Yup	⅄
+CapitalDifferentialD mitBbbD	ⅅ
+DifferentialD mitBbbd	ⅆ
+ExponetialE mitBbbe	ⅇ
+ComplexI mitBbbi	ⅈ
+ComplexJ mitBbbj	ⅉ
+PropertyLine	⅊
+invamp upand	⅋
+leftarrow		+	<-
+uparrow	↑
+rightarrow to		+	->
+downarrow	↓
+leftrightarrow	↔
+updownarrow	↕
+nwarrow	↖
+nearrow	↗
+searrow	↘
+swarrow	↙
+nleftarrow	↚
+nrightarrow	↛
+leftwavearrow	↜
+rightwavearrow	↝
+twoheadleftarrow	↞
+twoheaduparrow	↟
+twoheadrightarrow	↠
+twoheaddownarrow	↡
+leftarrowtail	↢
+rightarrowtail	↣
+mapsfrom	↤
+MapsUp mapsup	↥
+mapsto	↦
+MapsDown mapsdown	↧
+updownarrowbar	↨
+hookleftarrow	↩
+hookrightarrow	↪
+looparrowleft	↫
+looparrowright	↬
+leftrightsquigarrow	↭
+nleftrightarrow	↮
+lightning downzigzagarrow	↯
+Lsh	↰
+Rsh	↱
+dlsh Ldsh	↲
+drsh Rdsh	↳
+linefeed	↴
+carriagereturn	↵
+curvearrowleft	↶
+curvearrowright	↷
+barovernorthwestarrow	↸
+barleftarrowrightarrowba	↹
+circlearrowleft acwopencirclearrow	↺
+circlearrowright cwopencirclearrow	↻
+leftharpoonup	↼
+leftharpoondown	↽
+upharpoonright	↾
+upharpoonleft	↿
+rightharpoonup	⇀
+rightharpoondown	⇁
+downharpoonright	⇂
+downharpoonleft	⇃
+rightleftarrows	⇄
+updownarrows	⇅
+leftrightarrows	⇆
+leftleftarrows	⇇
+upuparrows	⇈
+rightrightarrows	⇉
+downdownarrows	⇊
+leftrightharpoons	⇋
+rightleftharpoons	⇌
+nLeftarrow	⇍
+nLeftrightarrow	⇎
+nRightarrow	⇏
+Leftarrow	⇐
+Uparrow	⇑
+Rightarrow	⇒		=>
+Downarrow	⇓
+Leftrightarrow	⇔
+Updownarrow	⇕
+Nwarrow	⇖
+Nearrow	⇗
+Searrow	⇘
+Swarrow	⇙
+Lleftarrow	⇚
+Rrightarrow	⇛
+leftsquigarrow	⇜
+rightsquigarrow	⇝
+nHuparrow	⇞
+nHdownarrow	⇟
+dashleftarrow leftdasharrow	⇠
+updasharrow	⇡
+dashrightarrow rightdasharrow	⇢
+downdasharrow	⇣
+LeftArrowBar barleftarrow	⇤
+RightArrowBar rightarrowbar	⇥
+leftwhitearrow	⇦
+upwhitearrow	⇧
+rightwhitearrow	⇨
+downwhitearrow	⇩
+whitearrowupfrombar	⇪
+circleonrightarrow	⇴
+downuparrows	⇵
+rightthreearrows	⇶
+nvleftarrow	⇷
+pfun nvrightarrow	⇸
+nvleftrightarrow	⇹
+nVleftarrow	⇺
+ffun nVrightarrow	⇻
+nVleftrightarrow	⇼
+leftarrowtriangle	⇽
+rightarrowtriangle	⇾
+leftrightarrowtriangle	⇿
+forall	∀
+complement	∁
+partial	∂
+exists	∃
+nexists	∄
+varnothing	∅
+increment	∆
+nabla	∇
+in	∈
+notin	∉
+smallin	∊
+ni	∋
+nni	∌
+smallni	∍
+QED	∎
+prod		+
+coprod		+
+sum		+
+minus	−
+mp	∓		-+
+dotplus	∔
+slash divslash	∕
+smallsetminus	∖
+ast	∗
+circ vysmwhtcircle	∘
+bullet vysmblkcircle	∙
+sqrt[3] cuberoot
+sqrt[4] fourthroot
+propto	∝
+infty	∞
+rightangle	∟
+angle	∠
+measuredangle	∡
+sphericalangle	∢
+mid	∣
+nmid	∤
+parallel	∥
+nparallel	∦
+wedge	∧
+vee	∨
+cap	∩
+cup	∪
+int		+
+iint		+
+iiint		+
+oint		+
+oiint		+
+oiiint		+
+intclockwise	∱
+varointclockwise	∲
+ointctrclockwise	∳
+therefore	∴
+because	∵
+mathratio	∶
+Proportion Colon	∷
+dotminus	∸
+eqcolon dashcolon	∹
+dotsminusdots	∺
+kernelcontraction	∻
+sim	∼
+backsim	∽
+invlazys	∾
+AC sinewave	∿
+wr	≀
+nsim	≁		~/
+eqsim	≂		=~
+simeq	≃		~=
+nsimeq nsime	≄
+cong	≅		~==
+simneqq	≆
+ncong	≇		~==/
+approx	≈		~~
+napprox	≉		~~/
+approxeq	≊
+approxident	≋
+backcong	≌
+asymp	≍
+Bumpeq	≎
+bumpeq	≏
+doteq	≐
+Doteq	≑
+fallingdotseq	≒
+risingdotseq	≓
+coloneq	≔
+eqcolon	≕
+eqcirc	≖
+circeq	≗
+arceq	≘
+corresponds wedgeq	≙
+veeeq	≚
+stareq	≛
+triangleq	≜
+eqdef	≝
+measeq	≞
+questeq	≟
+neq ne	≠		=/
+equiv	≡		==
+nequiv	≢		==/
+Equiv	≣
+leq	≤
+geq	≥
+leqq	≦
+geqq	≧
+lneqq	≨
+gneqq	≩
+ll	≪		<<
+gg	≫		>>
+between	≬
+notasymp nasymp	≭
+nless	≮		</
+ngtr	≯		>/
+nleq	≰
+ngeq	≱
+lesssim	≲		<~
+gtrsim	≳		>~
+NotLessTilde nlesssim	≴
+NotGreaterTilde ngtrsim	≵
+lessgtr	≶
+gtrless	≷		><
+nlessgtr	≸
+NotGreaterLess ngtrless	≹
+prec	≺
+succ	≻
+preccurlyeq	≼
+succcurlyeq	≽
+precsim	≾
+succsim	≿
+nprec	⊀
+nsucc	⊁
+subset	⊂
+supset	⊃
+nsubset	⊄
+nsupset	⊅
+subseteq	⊆
+supseteq	⊇
+nsubseteq	⊈
+nsupseteq	⊉
+subsetneq	⊊
+supsetneq	⊋
+cupleftarrow	⊌
+cupdot	⊍
+uplus	⊎
+sqsubset	⊏
+sqsupset	⊐
+sqsubseteq	⊑
+sqsupseteq	⊒
+sqcap	⊓
+sqcup	⊔
+oplus	⊕
+ominus	⊖
+otimes	⊗
+oslash	⊘
+odot	⊙
+circledcirc	⊚
+circledast	⊛
+circledequal	⊜
+circleddash	⊝
+boxplus	⊞
+boxminus	⊟
+boxtimes	⊠
+boxdot	⊡
+vdash	⊢
+dashv	⊣
+top	⊤
+bot	⊥
+assert	⊦
+models	⊧
+vDash	⊨
+Vdash	⊩
+Vvdash	⊪
+VDash	⊫
+nvdash	⊬
+nvDash	⊭
+nVdash	⊮
+nVDash	⊯
+prurel	⊰
+scurel	⊱
+vartriangleleft	⊲
+vartriangleright	⊳
+trianglelefteq	⊴
+trianglerighteq	⊵
+multimapdotbothA origof	⊶
+multimapdotbothB imageof	⊷
+multimap	⊸
+hermitmatrix	⊹
+intercal	⊺
+veebar	⊻
+barwedge	⊼
+barvee	⊽
+measuredrightangle	⊾
+varlrtriangle	⊿
+bigwedge
+bigvee
+bigcap		+
+bigcup
+diamond smwhtdiamond	⋄
+cdot	⋅
+star	⋆
+divideontimes	⋇
+bowtie	⋈
+ltimes	⋉
+rtimes	⋊
+leftthreetimes	⋋
+rightthreetimes	⋌
+backsimeq	⋍
+curlyvee	⋎
+curlywedge	⋏
+Subset	⋐
+Supset	⋑
+Cap	⋒
+Cup	⋓
+pitchfork	⋔
+hash equalparallel	⋕
+lessdot	⋖
+gtrdot	⋗
+lll	⋘		<<<
+ggg	⋙		>>>
+lesseqgtr	⋚
+gtreqless	⋛
+eqless	⋜
+eqgtr	⋝
+curlyeqprec	⋞
+curlyeqsucc	⋟
+npreceq npreccurlyeq	⋠
+nsucceq nsucccurlyeq	⋡
+nsqsubseteq	⋢
+nsqsupseteq	⋣
+sqsubsetneq	⋤
+sqsupsetneq	⋥
+lnsim	⋦
+gnsim	⋧
+precnsim	⋨
+succnsim	⋩
+ntriangleleft	⋪
+ntriangleright	⋫
+ntrianglelefteq	⋬
+ntrianglerighteq	⋭
+vdots	⋮
+cdots unicodecdots	⋯
+iddots adots	⋰
+ddots	⋱
+disin	⋲
+varisins	⋳
+isins	⋴
+isindot	⋵
+barin varisinobar	⋶
+isinobar	⋷
+isinvb	⋸
+isinE	⋹
+nisd	⋺
+varnis	⋻
+nis	⋼
+varniobar	⋽
+niobar	⋾
+bagmember	⋿
+diameter	⌀
+house	⌂
+varbarwedge	⌅
+vardoublebarwedge	⌆
+lceil	⌈
+rceil	⌉
+lfloor	⌊
+rfloor	⌋
+invneg invnot	⌐
+wasylozenge sqlozenge	⌑
+profline	⌒
+profsurf	⌓
+viewdata	⌗
+turnednot	⌙
+ulcorner	⌜
+urcorner	⌝
+llcorner	⌞
+lrcorner	⌟
+inttop	⌠
+intbottom	⌡
+frown	⌢
+smile	⌣
+varhexagonlrbonds	⌬
+conictaper	⌲
+topbot	⌶
+APLinv	⌹
+obar	⌽
+notslash APLnotslash	⌿
+notbackslash APLnotbackslash	⍀
+APLleftarrowbox	⍇
+APLrightarrowbox	⍈
+APLuparrowbox	⍐
+APLboxupcaret	⍓
+APLdownarrowbox	⍗
+APLcomment	⍝
+APLinput	⍞
+APLlog	⍟
+APLboxquestion	⍰
+rangledownzigzagarrow	⍼
+hexagon	⎔
+lparenuend	⎛
+lparenextender	⎜
+lparenlend	⎝
+rparenuend	⎞
+rparenextender	⎟
+rparenlend	⎠
+lbrackuend	⎡
+lbrackextender	⎢
+lbracklend	⎣
+rbrackuend	⎤
+rbrackextender	⎥
+rbracklend	⎦
+lbraceuend	⎧
+lbracemid	⎨
+lbracelend	⎩
+vbraceextender	⎪
+rbraceuend	⎫
+rbracemid	⎬
+rbracelend	⎭
+intextender	⎮
+harrowextender	⎯
+lmoustache	⎰
+rmoustache	⎱
+sumtop	⎲
+sumbottom	⎳
+overbracket	⎴
+underbracket	⎵
+bbrktbrk	⎶
+sqrtbottom	⎷
+lvboxline	⎸
+rvboxline	⎹
+varcarriagereturn	⏎
+overparen
+underparen
+overbrace		+
+underbrace		+
+obrbrak	⏠
+ubrbrak	⏡
+trapezium	⏢
+benzenr	⏣
+strns	⏤
+fltns	⏥
+accurrent	⏦
+elinters	⏧
+circledS	Ⓢ
+bdtriplevdash	┆
+blockuphalf	▀
+blocklowhalf	▄
+blockfull	█
+blocklefthalf	▌
+blockrighthalf	▐
+blockqtrshaded	░
+blockhalfshaded	▒
+blockthreeqtrshaded	▓
+mdlgblksquare	■
+mdlgwhtsquare	□
+squoval	▢
+blackinwhitesquare	▣
+squarehfill	▤
+squarevfill	▥
+squarehvfill	▦
+squarenwsefill	▧
+squareneswfill	▨
+squarecrossfill	▩
+smblksquare	▪
+smwhtsquare	▫
+hrectangleblack	▬
+hrectangle	▭
+vrectangleblack	▮
+vrectangle	▯
+parallelogramblack	▰
+parallelogram	▱
+bigblacktriangleup	▲
+bigtriangleup	△
+blacktriangleup blacktriangle	▴
+smalltriangleup vartriangle	▵
+RHD blacktriangleright	▶
+rhd triangleright	▷
+blacktriangleright	▸
+smalltriangleright	▹
+blackpointerright	►
+whitepointerright	▻
+bigblacktriangledown	▼
+bigtriangledown	▽
+blacktriangledown	▾
+smalltriangledown triangledown	▿
+LHD blacktriangleleft	◀
+lhd triangleleft	◁
+blacktriangleleft	◂
+smalltriangleleft	◃
+blackpointerleft	◄
+whitepointerleft	◅
+Diamondblack mdlgblkdiamond	◆
+Diamond mdlgwhtdiamond	◇
+blackinwhitediamond	◈
+fisheye	◉
+lozenge mdlgwhtlozenge	◊
+Circle mdlgwhtcircle	○
+dottedcircle	◌
+circlevertfill	◍
+bullseye	◎
+CIRCLE mdlgblkcircle	●
+LEFTcircle	◐
+RIGHTcircle	◑
+circlebottomhalfblack	◒
+circletophalfblack	◓
+circleurquadblack	◔
+blackcircleulquadwhite	◕
+LEFTCIRCLE	◖
+RIGHTCIRCLE	◗
+inversebullet	◘
+inversewhitecircle	◙
+invwhiteupperhalfcircle	◚
+invwhitelowerhalfcircle	◛
+ularc	◜
+urarc	◝
+lrarc	◞
+llarc	◟
+topsemicircle	◠
+botsemicircle	◡
+lrblacktriangle	◢
+llblacktriangle	◣
+ulblacktriangle	◤
+urblacktriangle	◥
+smwhtcircle	◦
+squareleftblack	◧
+squarerightblack	◨
+squareulblack	◩
+squarelrblack	◪
+boxbar	◫
+trianglecdot	◬
+triangleleftblack	◭
+trianglerightblack	◮
+lgwhtcircle	◯
+squareulquad	◰
+squarellquad	◱
+squarelrquad	◲
+squareurquad	◳
+circleulquad	◴
+circlellquad	◵
+circlelrquad	◶
+circleurquad	◷
+ultriangle	◸
+urtriangle	◹
+lltriangle	◺
+square mdwhtsquare	◻
+blacksquare mdblksquare	◼
+mdsmwhtsquare	◽
+mdsmblksquare	◾
+lrtriangle	◿
+bigstar	★
+bigwhitestar	☆
+Sun astrosun	☉
+Square	☐
+CheckedBox	☑
+XBox	☒
+steaming	☕
+pointright	☞
+skull	☠
+danger	☡
+radiation	☢
+biohazard	☣
+yinyang	☯
+frownie	☹
+smiley	☺
+blacksmiley	☻
+sun	☼
+rightmoon	☽
+leftmoon	☾
+mercury	☿
+female	♀
+earth	♁
+male	♂
+jupiter	♃
+saturn	♄
+uranus	♅
+neptune	♆
+pluto	♇
+aries	♈
+taurus	♉
+gemini	♊
+cancer	♋
+leo	♌
+virgo	♍
+libra	♎
+scorpio	♏
+sagittarius	♐
+capricornus	♑
+aquarius	♒
+pisces	♓
+spadesuit	♠
+heartsuit	♡
+diamondsuit	♢
+clubsuit	♣
+varspadesuit	♤
+varheartsuit	♥
+vardiamondsuit	♦
+varclubsuit	♧
+quarternote	♩
+eighthnote	♪
+twonotes	♫
+sixteenthnote	♬
+flat	♭
+natural	♮
+sharp	♯
+recycle	♻
+acidfree	♾
+dicei	⚀
+diceii	⚁
+diceiii	⚂
+diceiv	⚃
+dicev	⚄
+dicevi	⚅
+circledrightdot	⚆
+circledtwodots	⚇
+blackcircledrightdot	⚈
+blackcircledtwodots	⚉
+anchor	⚓
+swords	⚔
+warning	⚠
+Hermaphrodite	⚥
+medcirc mdwhtcircle	⚪
+medbullet mdblkcircle	⚫
+mdsmwhtcircle	⚬
+neuter	⚲
+pencil	✎
+checkmark	✓
+ballotx	✗
+maltese	✠
+circledstar	✪
+varstar	✶
+dingasterisk	✽
+lbrbrak	❲
+rbrbrak	❳
+draftingarrow	➛
+arrowbullet	➢
+threedangle	⟀
+whiteinwhitetriangle	⟁
+perp	⟂
+subsetcirc	⟃
+supsetcirc	⟄
+Lbag lbag	⟅
+Rbag rbag	⟆
+veedot	⟇
+bsolhsub	⟈
+suphsol	⟉
+longdivision
+Diamonddot diamondcdot	⟐
+wedgedot	⟑
+upin	⟒
+pullback	⟓
+pushout	⟔
+leftouterjoin	⟕
+rightouterjoin	⟖
+fullouterjoin	⟗
+bigbot	⟘
+bigtop	⟙
+DashVDash	⟚
+dashVdash	⟛
+multimapinv	⟜
+vlongdash	⟝
+longdashv	⟞
+cirbot	⟟
+lozengeminus	⟠
+concavediamond	⟡
+concavediamondtickleft	⟢
+concavediamondtickright	⟣
+whitesquaretickleft	⟤
+whitesquaretickright	⟥
+llbracket lBrack	⟦
+rrbracket rBrack	⟧
+langle	⟨
+rangle	⟩
+lang lAngle	⟪
+rang rAngle	⟫
+Lbrbrak	⟬
+Rbrbrak	⟭
+lgroup	⟮
+rgroup	⟯
+UUparrow	⟰
+DDownarrow	⟱
+acwgapcirclearrow	⟲
+cwgapcirclearrow	⟳
+rightarrowonoplus	⟴
+longleftarrow	⟵
+longrightarrow	⟶
+longleftrightarrow	⟷
+Longleftarrow	⟸
+implies	⟹
+Longrightarrow	⟹		=>
+Longleftrightarrow	⟺
+longmapsfrom	⟻
+longmapsto	⟼
+Longmapsfrom	⟽
+Longmapsto	⟾
+longrightsquigarrow	⟿
+psur	⤀
+nVtwoheadrightarrow	⤁
+nvLeftarrow	⤂
+nvRightarrow	⤃
+nvLeftrightarrow	⤄
+twoheadmapsto	⤅
+Mapsfrom	⤆
+Mapsto	⤇
+downarrowbarred	⤈
+uparrowbarred	⤉
+Uuparrow	⤊
+Ddownarrow	⤋
+leftbkarrow	⤌
+rightbkarrow	⤍
+leftdbkarrow	⤎
+dbkarow	⤏
+drbkarow	⤐
+rightdotarrow	⤑
+UpArrowBar baruparrow	⤒
+DownArrowBar downarrowbar	⤓
+pinj nvrightarrowtail	⤔
+finj nVrightarrowtail	⤕
+bij	⤖
+nvtwoheadrightarrowtail	⤗
+nVtwoheadrightarrowtail	⤘
+lefttail	⤙
+righttail	⤚
+leftdbltail	⤛
+rightdbltail	⤜
+diamondleftarrow	⤝
+rightarrowdiamond	⤞
+diamondleftarrowbar	⤟
+barrightarrowdiamond	⤠
+nwsearrow	⤡
+neswarrow	⤢
+hknwarrow	⤣
+hknearrow	⤤
+hksearow	⤥
+hkswarow	⤦
+tona	⤧
+toea	⤨
+tosa	⤩
+towa	⤪
+rdiagovfdiag	⤫
+fdiagovrdiag	⤬
+seovnearrow	⤭
+neovsearrow	⤮
+fdiagovnearrow	⤯
+rdiagovsearrow	⤰
+neovnwarrow	⤱
+nwovnearrow	⤲
+leadsto rightcurvedarrow	⤳
+uprightcurvearrow	⤴
+downrightcurvedarrow	⤵
+leftdowncurvedarrow	⤶
+rightdowncurvedarrow	⤷
+cwrightarcarrow	⤸
+acwleftarcarrow	⤹
+acwoverarcarrow	⤺
+acwunderarcarrow	⤻
+curvearrowrightminus	⤼
+curvearrowleftplus	⤽
+cwundercurvearrow	⤾
+ccwundercurvearrow	⤿
+acwcirclearrow	⥀
+cwcirclearrow	⥁
+rightarrowshortleftarrow	⥂
+leftarrowshortrightarrow	⥃
+shortrightarrowleftarrow	⥄
+rightarrowplus	⥅
+leftarrowplus	⥆
+rightarrowx	⥇
+leftrightarrowcircle	⥈
+twoheaduparrowcircle	⥉
+leftrightharpoon	⥊
+rightleftharpoon	⥋
+updownharpoonrightleft	⥌
+updownharpoonleftright	⥍
+leftrightharpoonup	⥎
+rightupdownharpoon	⥏
+leftrightharpoondown	⥐
+leftupdownharpoon	⥑
+LeftVectorBar barleftharpoonup	⥒
+RightVectorBar rightharpoonupbar	⥓
+RightUpVectorBar barupharpoonright	⥔
+RightDownVectorBar	⥕
+DownLeftVectorBar barleftharpoondown	⥖
+DownRightVectorBar	⥗
+LeftUpVectorBar barupharpoonleft	⥘
+LeftDownVectorBar downharpoonleftbar	⥙
+LeftTeeVector leftharpoonupbar	⥚
+RightTeeVector barrightharpoonup	⥛
+RightUpTeeVector upharpoonrightbar	⥜
+RightDownTeeVector	⥝
+DownLeftTeeVector leftharpoondownbar	⥞
+DownRightTeeVector	⥟
+LeftUpTeeVector upharpoonleftbar	⥠
+LeftDownTeeVector bardownharpoonleft	⥡
+leftleftharpoons leftharpoonsupdown	⥢
+upupharpoons	⥣
+rightrightharpoons	⥤
+downdownharpoons	⥥
+leftrightharpoonsup	⥦
+leftrightharpoonsdown	⥧
+rightleftharpoonsup	⥨
+rightleftharpoonsdown	⥩
+leftbarharpoon leftharpoonupdash	⥪
+barleftharpoon	⥫
+rightbarharpoon rightharpoonupdash	⥬
+barrightharpoon	⥭
+updownharpoons	⥮
+downupharpoons	⥯
+rightimply	⥰
+equalrightarrow	⥱
+similarrightarrow	⥲
+leftarrowsimilar	⥳
+rightarrowsimilar	⥴
+rightarrowapprox	⥵
+ltlarr	⥶
+leftarrowless	⥷
+gtrarr	⥸
+subrarr	⥹
+leftarrowsubset	⥺
+suplarr	⥻
+strictfi leftfishtail	⥼
+strictif rightfishtail	⥽
+upfishtail	⥾
+downfishtail	⥿
+VERT Vvert	⦀
+spot mdsmblkcircle	⦁
+typecolon	⦂
+lBrace	⦃
+rBrace	⦄
+Lparen lParen	⦅
+Rparen rParen	⦆
+limg llparenthesis	⦇
+rimg rrparenthesis	⦈
+lblot llangle	⦉
+rblot rrangle	⦊
+lbrackubar	⦋
+rbrackubar	⦌
+lbrackultick	⦍
+rbracklrtick	⦎
+lbracklltick	⦏
+rbrackurtick	⦐
+langledot	⦑
+rangledot	⦒
+lparenless	⦓
+rparengtr	⦔
+Lparengtr	⦕
+Rparenless	⦖
+lblkbrbrak	⦗
+rblkbrbrak	⦘
+fourvdots	⦙
+vzigzag	⦚
+measuredangleleft	⦛
+rightanglesqr	⦜
+rightanglemdot	⦝
+angles	⦞
+angdnr	⦟
+gtlpar	⦠
+sphericalangleup	⦡
+turnangle	⦢
+revangle	⦣
+angleubar	⦤
+revangleubar	⦥
+wideangledown	⦦
+wideangleup	⦧
+measanglerutone	⦨
+measanglelutonw	⦩
+measanglerdtose	⦪
+measangleldtosw	⦫
+measangleurtone	⦬
+measangleultonw	⦭
+measangledrtose	⦮
+measangledltosw	⦯
+revemptyset	⦰
+emptysetobar	⦱
+emptysetocirc	⦲
+emptysetoarr	⦳
+emptysetoarrl	⦴
+circlehbar	⦵
+circledvert	⦶
+circledparallel	⦷
+circledbslash obslash	⦸
+operp	⦹
+obot	⦺
+olcross	⦻
+odotslashdot	⦼
+uparrowoncircle	⦽
+circledwhitebullet	⦾
+circledbullet	⦿
+circledless olessthan	⧀
+circledgtr ogreaterthan	⧁
+cirscir	⧂
+cirE	⧃
+boxslash boxdiag	⧄
+boxbslash	⧅
+boxast	⧆
+boxcircle	⧇
+boxbox	⧈
+boxonbox	⧉
+triangleodot	⧊
+triangleubar	⧋
+triangles	⧌
+triangleserifs	⧍
+rtriltri	⧎
+LeftTriangleBar ltrivb	⧏
+RightTriangleBar vbrtri	⧐
+lfbowtie	⧑
+rfbowtie	⧒
+fbowtie	⧓
+lftimes	⧔
+rftimes	⧕
+hourglass	⧖
+blackhourglass	⧗
+lvzigzag	⧘
+rvzigzag	⧙
+Lvzigzag	⧚
+Rvzigzag	⧛
+iinfin	⧜
+tieinfty	⧝
+nvinfty	⧞
+multimapboth dualmap	⧟
+laplac	⧠
+lrtriangleeq	⧡
+shuffle	⧢
+eparsl	⧣
+smeparsl	⧤
+eqvparsl	⧥
+gleichstark	⧦
+thermod	⧧
+downtriangleleftblack	⧨
+downtrianglerightblack	⧩
+blackdiamonddownarrow	⧪
+blacklozenge mdlgblklozenge	⧫
+circledownarrow	⧬
+blackcircledownarrow	⧭
+errbarsquare	⧮
+errbarblacksquare	⧯
+errbardiamond	⧰
+errbarblackdiamond	⧱
+errbarcircle	⧲
+errbarblackcircle	⧳
+ruledelayed	⧴
+setminus	⧵
+dsol	⧶
+rsolbar	⧷
+xsol	⧸
+zhide xbsol	⧹
+doubleplus	⧺
+tripleplus	⧻
+lcurvyangle	⧼
+rcurvyangle	⧽
+tplus	⧾
+tminus	⧿
+bigodot	⨀
+bigoplus	⨁
+bigotimes	⨂
+bigcupdot	⨃
+biguplus	⨄
+bigsqcap	⨅
+bigsqcup	⨆
+conjquant	⨇
+disjquant	⨈
+varprod bigtimes	⨉
+modtwosum	⨊
+sumint	⨋
+iiiint	⨌
+intbar	⨍
+intBar	⨎
+fint	⨏
+cirfnint	⨐
+awint	⨑
+rppolint	⨒
+scpolint	⨓
+npolint	⨔
+pointint	⨕
+sqint	⨖
+intlarhk	⨗
+intx	⨘
+intcap	⨙
+intcup	⨚
+upint	⨛
+lowint	⨜
+Join	⨝
+bigtriangleleft	⨞
+zcmp	⨟
+zpipe	⨠
+zproject	⨡
+ringplus	⨢
+plushat	⨣
+simplus	⨤
+plusdot	⨥
+plussim	⨦
+plussubtwo	⨧
+plustrif	⨨
+commaminus	⨩
+minusdot	⨪
+minusfdots	⨫
+minusrdots	⨬
+opluslhrim	⨭
+oplusrhrim	⨮
+vectimes	⨯
+dottimes	⨰
+timesbar	⨱
+btimes	⨲
+smashtimes	⨳
+otimeslhrim	⨴
+otimesrhrim	⨵
+otimeshat	⨶
+Otimes	⨷
+odiv	⨸
+triangleplus	⨹
+triangleminus	⨺
+triangletimes	⨻
+intprod	⨼
+intprodr	⨽
+fcmp	⨾
+amalg	⨿
+capdot	⩀
+uminus	⩁
+barcup	⩂
+barcap	⩃
+capwedge	⩄
+cupvee	⩅
+cupovercap	⩆
+capovercup	⩇
+cupbarcap	⩈
+capbarcup	⩉
+twocups	⩊
+twocaps	⩋
+closedvarcup	⩌
+closedvarcap	⩍
+Sqcap	⩎
+Sqcup	⩏
+closedvarcupsmashprod	⩐
+wedgeodot	⩑
+veeodot	⩒
+Wedge	⩓
+Vee	⩔
+wedgeonwedge	⩕
+veeonvee	⩖
+bigslopedvee	⩗
+bigslopedwedge	⩘
+veeonwedge	⩙
+wedgemidvert	⩚
+veemidvert	⩛
+midbarwedge	⩜
+midbarvee	⩝
+doublebarwedge	⩞
+wedgebar	⩟
+wedgedoublebar	⩠
+varveebar	⩡
+doublebarvee	⩢
+veedoublebar	⩣
+dsub	⩤
+rsub	⩥
+eqdot	⩦
+dotequiv	⩧
+equivVert	⩨
+equivVvert	⩩
+dotsim	⩪
+simrdots	⩫
+simminussim	⩬
+congdot	⩭
+asteq	⩮
+hatapprox	⩯
+approxeqq	⩰
+eqqplus	⩱
+pluseqq	⩲
+eqqsim	⩳
+Coloneqq Coloneq	⩴
+Equal eqeq	⩵
+Same eqeqeq	⩶
+ddotseq	⩷
+equivDD	⩸
+ltcir	⩹
+gtcir	⩺
+ltquest	⩻
+gtquest	⩼
+leqslant	⩽		<=
+geqslant	⩾		>=
+lesdot	⩿
+gesdot	⪀
+lesdoto	⪁
+gesdoto	⪂
+lesdotor	⪃
+gesdotol	⪄
+lessapprox	⪅
+gtrapprox	⪆
+lneq	⪇
+gneq	⪈
+lnapprox	⪉
+gnapprox	⪊
+lesseqqgtr	⪋
+gtreqqless	⪌
+lsime	⪍
+gsime	⪎
+lsimg	⪏
+gsiml	⪐
+lgE	⪑
+glE	⪒
+lesges	⪓
+gesles	⪔
+eqslantless	⪕
+eqslantgtr	⪖
+elsdot	⪗
+egsdot	⪘
+eqqless	⪙
+eqqgtr	⪚
+eqqslantless	⪛
+eqqslantgtr	⪜
+simless	⪝
+simgtr	⪞
+simlE	⪟
+simgE	⪠
+NestedLessLess Lt	⪡
+NestedGreaterGreater Gt	⪢
+partialmeetcontraction	⪣
+glj	⪤
+gla	⪥
+leftslice ltcc	⪦
+rightslice gtcc	⪧
+lescc	⪨
+gescc	⪩
+smt	⪪
+lat	⪫
+smte	⪬
+late	⪭
+bumpeqq	⪮
+preceq	⪯
+succeq	⪰
+precneq	⪱
+succneq	⪲
+preceqq	⪳
+succeqq	⪴
+precneqq	⪵
+succneqq	⪶
+precapprox	⪷
+succapprox	⪸
+precnapprox	⪹
+succnapprox	⪺
+llcurly Prec	⪻
+ggcurly Succ	⪼
+subsetdot	⪽
+supsetdot	⪾
+subsetplus	⪿
+supsetplus	⫀
+submult	⫁
+supmult	⫂
+subedot	⫃
+supedot	⫄
+subseteqq	⫅
+supseteqq	⫆
+subsim	⫇
+supsim	⫈
+subsetapprox	⫉
+supsetapprox	⫊
+subsetneqq	⫋
+supsetneqq	⫌
+lsqhook	⫍
+rsqhook	⫎
+csub	⫏
+csup	⫐
+csube	⫑
+csupe	⫒
+subsup	⫓
+supsub	⫔
+subsub	⫕
+supsup	⫖
+suphsub	⫗
+supdsub	⫘
+forkv	⫙
+topfork	⫚
+mlcp	⫛
+forks	⫝̸
+forksnot	⫝
+shortlefttack	⫞
+shortdowntack	⫟
+shortuptack	⫠
+perps	⫡
+vDdash	⫢
+dashV	⫣
+Dashv	⫤
+DashV	⫥
+varVdash	⫦
+Barv	⫧
+vBar	⫨
+vBarv	⫩
+Top barV	⫪
+Bot Vbar	⫫
+Not	⫬
+bNot	⫭
+revnmid	⫮
+cirmid	⫯
+midcir	⫰
+topcir	⫱
+nhpar	⫲
+parsim	⫳
+interleave	⫴
+nhVvert	⫵
+threedotcolon	⫶
+lllnest	⫷
+gggnest	⫸
+leqqslant	⫹
+geqqslant	⫺
+trslash	⫻
+biginterleave	⫼
+sslash	⫽
+talloblong	⫾
+bigtalloblong	⫿
+squaretopblack	⬒
+squarebotblack	⬓
+squareurblack	⬔
+squarellblack	⬕
+diamondleftblack	⬖
+diamondrightblack	⬗
+diamondtopblack	⬘
+diamondbotblack	⬙
+dottedsquare	⬚
+blacksquare lgblksquare	⬛
+square lgwhtsquare	⬜
+vysmblksquare	⬝
+vysmwhtsquare	⬞
+pentagonblack	⬟
+pentagon	⬠
+varhexagon	⬡
+varhexagonblack	⬢
+hexagonblack	⬣
+lgblkcircle	⬤
+mdblkdiamond	⬥
+mdwhtdiamond	⬦
+mdblklozenge	⬧
+mdwhtlozenge	⬨
+smblkdiamond	⬩
+smblklozenge	⬪
+smwhtlozenge	⬫
+blkhorzoval	⬬
+whthorzoval	⬭
+blkvertoval	⬮
+whtvertoval	⬯
+circleonleftarrow	⬰
+leftthreearrows	⬱
+leftarrowonoplus	⬲
+longleftsquigarrow	⬳
+nvtwoheadleftarrow	⬴
+nVtwoheadleftarrow	⬵
+twoheadmapsfrom	⬶
+twoheadleftdbkarrow	⬷
+leftdotarrow	⬸
+nvleftarrowtail	⬹
+nVleftarrowtail	⬺
+twoheadleftarrowtail	⬻
+nvtwoheadleftarrowtail	⬼
+nVtwoheadleftarrowtail	⬽
+leftarrowx	⬾
+leftcurvedarrow	⬿
+equalleftarrow	⭀
+bsimilarleftarrow	⭁
+leftarrowbackapprox	⭂
+rightarrowgtr	⭃
+rightarrowsupset	⭄
+LLeftarrow	⭅
+RRightarrow	⭆
+bsimilarrightarrow	⭇
+rightarrowbackapprox	⭈
+similarleftarrow	⭉
+leftarrowapprox	⭊
+leftarrowbsimilar	⭋
+rightarrowbsimilar	⭌
+medwhitestar	⭐
+medblackstar	⭑
+smwhitestar	⭒
+rightpentagonblack	⭓
+rightpentagon	⭔
+postalmark	〒
+lbrbrak	〔
+rbrbrak	〕
+Lbrbrak	〘
+Rbrbrak	〙
+hzigzag	〰
+mbfscrA	𝓐
+mbfscrB	𝓑
+mbfscrC	𝓒
+mbfscrD	𝓓
+mbfscrE	𝓔
+mbfscrF	𝓕
+mbfscrG	𝓖
+mbfscrH	𝓗
+mbfscrI	𝓘
+mbfscrJ	𝓙
+mbfscrK	𝓚
+mbfscrL	𝓛
+mbfscrM	𝓜
+mbfscrN	𝓝
+mbfscrO	𝓞
+mbfscrP	𝓟
+mbfscrQ	𝓠
+mbfscrR	𝓡
+mbfscrS	𝓢
+mbfscrT	𝓣
+mbfscrU	𝓤
+mbfscrV	𝓥
+mbfscrW	𝓦
+mbfscrX	𝓧
+mbfscrY	𝓨
+mbfscrZ	𝓩
+mbfscra	𝓪
+mbfscrb	𝓫
+mbfscrc	𝓬
+mbfscrd	𝓭
+mbfscre	𝓮
+mbfscrf	𝓯
+mbfscrg	𝓰
+mbfscrh	𝓱
+mbfscri	𝓲
+mbfscrj	𝓳
+mbfscrk	𝓴
+mbfscrl	𝓵
+mbfscrm	𝓶
+mbfscrn	𝓷
+mbfscro	𝓸
+mbfscrp	𝓹
+mbfscrq	𝓺
+mbfscrr	𝓻
+mbfscrs	𝓼
+mbfscrt	𝓽
+mbfscru	𝓾
+mbfscrv	𝓿
+mbfscrw	𝔀
+mbfscrx	𝔁
+mbfscry	𝔂
+mbfscrz	𝔃
+mbffrakA	𝕬
+mbffrakB	𝕭
+mbffrakC	𝕮
+mbffrakD	𝕯
+mbffrakE	𝕰
+mbffrakF	𝕱
+mbffrakG	𝕲
+mbffrakH	𝕳
+mbffrakI	𝕴
+mbffrakJ	𝕵
+mbffrakK	𝕶
+mbffrakL	𝕷
+mbffrakM	𝕸
+mbffrakN	𝕹
+mbffrakO	𝕺
+mbffrakP	𝕻
+mbffrakQ	𝕼
+mbffrakR	𝕽
+mbffrakS	𝕾
+mbffrakT	𝕿
+mbffrakU	𝖀
+mbffrakV	𝖁
+mbffrakW	𝖂
+mbffrakX	𝖃
+mbffrakY	𝖄
+mbffrakZ	𝖅
+mbffraka	𝖆
+mbffrakb	𝖇
+mbffrakc	𝖈
+mbffrakd	𝖉
+mbffrake	𝖊
+mbffrakf	𝖋
+mbffrakg	𝖌
+mbffrakh	𝖍
+mbffraki	𝖎
+mbffrakj	𝖏
+mbffrakk	𝖐
+mbffrakl	𝖑
+mbffrakm	𝖒
+mbffrakn	𝖓
+mbffrako	𝖔
+mbffrakp	𝖕
+mbffrakq	𝖖
+mbffrakr	𝖗
+mbffraks	𝖘
+mbffrakt	𝖙
+mbffraku	𝖚
+mbffrakv	𝖛
+mbffrakw	𝖜
+mbffrakx	𝖝
+mbffraky	𝖞
+mbffrakz	𝖟
+imath	𝚤
+jmath	𝚥
+mbfAlpha	𝚨
+mbfBeta	𝚩
+mbfEpsilon	𝚬
+mbfZeta	𝚭
+mbfEta	𝚮
+mbfIota	𝚰
+mbfKappa	𝚱
+mbfMu	𝚳
+mbfNu	𝚴
+mbfOmicron	𝚶
+mbfRho	𝚸
+mbfvarTheta	𝚹
+mbfTau	𝚻
+mbfChi	𝚾
+mbfnabla	𝛁
+mbfomicron	𝛐
+mbfpartial	𝛛
+mbfvarkappa	𝛞
+Alpha	𝛢
+Beta	𝛣
+Gamma	𝛤
+Delta	𝛥
+Epsilon	𝛦
+Zeta	𝛧
+Eta	𝛨
+Theta	𝛩
+Iota	𝛪
+Kappa	𝛫
+Lambda	𝛬
+Mu	𝛭
+Nu	𝛮
+Xi	𝛯
+Omicron	𝛰
+Pi	𝛱
+Rho	𝛲
+varTheta	𝛳
+Sigma	𝛴
+Tau	𝛵
+Upsilon	𝛶
+Phi	𝛷
+Chi	𝛸
+Psi	𝛹
+Omega	𝛺
+nabla	𝛻
+alpha	𝛼
+beta	𝛽
+gamma	𝛾
+delta	𝛿
+varepsilon	𝜀
+zeta	𝜁
+eta	𝜂
+theta	𝜃
+iota	𝜄
+kappa	𝜅
+lambda	𝜆
+mu	𝜇
+nu	𝜈
+xi	𝜉
+omicron	𝜊
+pi	𝜋
+rho	𝜌
+varsigma	𝜍
+sigma	𝜎
+tau	𝜏
+upsilon	𝜐
+varphi mitphi	𝜑
+chi	𝜒
+psi	𝜓
+omega	𝜔
+partial	𝜕
+epsilon	𝜖
+vartheta	𝜗
+varkappa	𝜘
+phi mitvarphi	𝜙
+varrho	𝜚
+varpi	𝜛
+mbfitAlpha	𝜜
+mbfitBeta	𝜝
+mbfitEpsilon	𝜠
+mbfitZeta	𝜡
+mbfitEta	𝜢
+mbfitIota	𝜤
+mbfitKappa	𝜥
+mbfitMu	𝜧
+mbfitNu	𝜨
+mbfitOmicron	𝜪
+mbfitRho	𝜬
+mbfitvarTheta	𝜭
+mbfitTau	𝜯
+mbfitChi	𝜲
+mbfitnabla	𝜵
+mbfitomicron	𝝄
+mbfitpartial	𝝏
+mbfitvarkappa	𝝒
+mbfsansAlpha	𝝖
+mbfsansBeta	𝝗
+mbfsansEpsilon	𝝚
+mbfsansZeta	𝝛
+mbfsansEta	𝝜
+mbfsansIota	𝝞
+mbfsansKappa	𝝟
+mbfsansMu	𝝡
+mbfsansNu	𝝢
+mbfsansOmicron	𝝤
+mbfsansRho	𝝦
+mbfsansvarTheta	𝝧
+mbfsansTau	𝝩
+mbfsansChi	𝝬
+mbfsansnabla	𝝯
+mbfsansomicron	𝝾
+mbfsanspartial	𝞉
+mbfsansvarkappa	𝞌
+mbfitsansAlpha	𝞐
+mbfitsansBeta	𝞑
+mbfitsansEpsilon	𝞔
+mbfitsansZeta	𝞕
+mbfitsansEta	𝞖
+mbfitsansIota	𝞘
+mbfitsansKappa	𝞙
+mbfitsansMu	𝞛
+mbfitsansNu	𝞜
+mbfitsansOmicron	𝞞
+mbfitsansRho	𝞠
+mbfitsansvarTheta	𝞡
+mbfitsansTau	𝞣
+mbfitsansChi	𝞦
+mbfitsansnabla	𝞩
+mbfitsansomicron	𝞸
+mbfitsanspartial	𝟃
+mbfitsansvarkappa	𝟆
+mbfDigamma	𝟊
+mbfdigamma	𝟋
+dots	…
+copyright	©
+S	§
+mathsection	§
+parr	⅋
+varoiint	∯
+varpropto	∝
+varsubsetneq	⊊
+shortrightarrow	→
+dotsc	…
+emptyset	∅
+triangle	▵
+celsius	℃
+degree	°
+ohm	Ω
+venus	♀
+mars	♂
+fullmoon	○
+checked	✓
+Bowtie	⋈
+ss	ß
+aa	å
+L	Ł
+AA	Å
+o	ø
+O	Ø
+ae	æ
+AE	Æ
+guillemotleft	«
+varsupsetneq	⊋
+varsupsetneqq	⫌
+varsubsetneqq	⫋
+And	&
+or	∨
+and	∧
+centerdot	▪
+ceil	⌉
+lt	<
+gt	>
+triangleleft	⊲
+triangleright	⊳
+triangledown	▽
+vartriangle	△
+surd	√
+mathbb{R}
+mathcal{A}
+mathcal{B}
+mathcal{C}
+mathcal{D}
+mathcal{E}
+mathcal{F}
+mathcal{G}
+mathcal{H}
+mathcal{L}
+mathcal{M}
+mathcal{N}
+mathcal{O}
+mathcal{P}
+mathcal{R}
+mathcal{S}
+mathcal{T}
+mathcal{U}
+mathcal{X}
+mathcal{Z}
+mathfrak{A}
+mathfrak{M}
+mathfrak{S}
+mathfrak{X}
+mathbb{1}
+mathscr{A}
+mathscr{C}
+mathscr{D}
+mathscr{E}
+mathscr{F}
+mathscr{H}
+mathscr{L}
+mathscr{P}
+mathscr{S}
+mathbb{Q}
+mathbb{N}
+mathbb{Z}
+mathbb{H}
+mathbb{C}
+mathbb{E}
+mathbb{P}
+mathbb{J}
+mathcal{J}
+mathfrak{J}
+caret ^	^
+underscore _	_
+backslash \	\
+qed
+left{
+right}
+left[
+right]
+left(
+right)
+left|
+right|
+left\Vert
+right\Vert
+left.
+right.
+left\lfloor
+right\rfloor
+left\lceil
+right\rceil
+left\uparrow
+right\uparrow
+left\downarrow
+right\downarrow
+left\updownarrow
+right\updownarrow
+left\Uparrow
+right\Uparrow
+left\Downarrow
+right\Downarrow
+left\Updownarrow
+right\Updownarrow
+left\angle
+right\angle
+left/
+right\backslash
+dirac-bracket bra
+ket
+bra\ket
+expval
+cancel
+bcancel
+xcancel
+cfrac
+dfrac
+tfrac
+stackrel
+overset
+underset
+overunderset
+boxed
+textcircled
+qty SI
+unit si
+power-index
+prescript
+array
+cases
+sqcases
+matrix
+pmatrix
+bmatrix
+Bmatrix
+vmatrix
+Vmatrix
+labeled-matrix
+gathered
+aligned
+drcases
+smallmatrix
+binom
+bigint		+
+bigints		+
+bigintss		+
+lim
+limsup
+varlimsup
+sup
+liminf
+varliminf
+xleftrightarrow		+
+xRightarrow		+
+xLeftarrow		+
+xLeftrightarrow		+
+xleftrightarrows		+
+xrightleftarrows		+
+xlongequal		+
+xhookleftarrow		+
+xhookrightarrow		+
+xmapsto		+
+xleftharpoondown		+
+xrightharpoondown		+
+xleftharpoonup		+
+xrightharpoonup		+
+xleftrightharpoons		+
+xrightleftharpoons		+
+overrightarrow
+vec
+overrightharpoonup
+overrightharpoondown
+over-left-right-arrow
+widehat
+widetilde
+overarc
+underarc
+underline-double
+text
+operatorname
+sin
+dim
+cos
+tan
+sec
+cot
+csc
+arccos
+arccot
+arccsc
+arcsec
+arcsin
+arctan
+sinh
+cosh
+tanh
+sech
+coth
+csch
+arccosh
+arccoth
+arccsch
+arcsech
+arcsinh
+arctanh
+exp
+ln
+log
+min
+max
+sgn
+inf
+deg
+det
+ker
+hom
+arg
+Pr
+gcd
+lg
+mod
+bmod
+acos
+asin
+atan
+cosec
+small-tilde
+small-hat
+angle-pair
+ceil-pair
+floor-pair
+vert-pair
+Vert-pair
+empty-brace-pair
+brace-empty-pair
+lparenthesis	(
+rparenthesis	)
+lbracket	[
+rbracket	]
+brace-pair
+bracket-pair
+downarrow-pair
+Downarrow-pair
+uparrow-pair
+Uparrow-pair
+updownarrow-pair
+Updownarrow-pair
+parenthesis-pair
+bigl
+bigr
+Big|
+Big{
+Big}
+Big[
+Big]
+raw-latex
+math-mode-group
+footnote
+middle|
+fracslashed
+tfracslashed
+tallymarks
+anchor-tag
+anchor-tag-ref
+mathnormal
+mathrm
+mathbf
+boldsymbol
+mathit
+mathbb
+mathcal
+mathscr
+mathfrak
+mathsf
+mathtt
+from-latex
+cas-dialog

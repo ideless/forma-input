@@ -1,0 +1,160 @@
+Forma commands in Markdown math
+================================
+
+This check covers all 2707 entries in commands.txt as typed inside a math block.
+It uses KaTeX 0.19.1 with no add-ons and MathJax 3.2.2 with its default TeX
+autoloading and undefined-command errors enabled. No custom macros were added.
+
+1549    Unavailable in both. See commands-unsupported-in-markdown.txt
+12      Unavailable only in KaTeX
+57      Unavailable only in MathJax
+1089    Accepted by both
+
+The check supplies arguments and surrounding syntax where needed. It counts
+45 Forma shortcuts with hyphens or an internal backslash such as \bra\ket
+as unavailable because they are not single TeX commands. It tests parsing,
+not glyph appearance or identical meaning. Other versions and extensions
+can change these results.
+
+Unavailable only in KaTeX
+-------------------------
+\array
+\cases
+\ce
+\iiiint
+\label
+\matrix
+\overparen
+\overunderset
+\pmatrix
+\ref
+\root
+\underparen
+
+Unavailable only in MathJax
+---------------------------
+\^
+\~
+\aa
+\AA
+\Alpha
+\Beta
+\Chi
+\coloneq
+\Coloneq
+\coloneqq
+\Coloneqq
+\copyright
+\cosec
+\degree
+\Epsilon
+\eqcolon
+\eqqcolon
+\Eta
+\imageof
+\Iota
+\Kappa
+\lang
+\lBrace
+\llbracket
+\lparen
+\mapsfrom
+\Mu
+\Nu
+\oiiint
+\oiint
+\Omicron
+\origof
+\overbracket
+\pounds
+\rang
+\rBrace
+\Rho
+\rparen
+\rrbracket
+\Tau
+\textcircled
+\underbar
+\underbracket
+\utilde
+\widecheck
+\xhookleftarrow
+\xhookrightarrow
+\xLeftarrow
+\xleftharpoondown
+\xleftharpoonup
+\xLeftrightarrow
+\xleftrightharpoons
+\xRightarrow
+\xrightharpoondown
+\xrightharpoonup
+\xrightleftarrows
+\Zeta
+
+Forma shortcuts with working LaTeX examples
+-------------------------------------------
+The names below are in the main list. Forma can export them using other
+syntax that both parsers accept. The second column shows a sample formula
+with placeholders filled in where needed.
+
+Forma name	LaTeX example
+\*	*
+\abs	\left| x\right|
+\align	\begin{aligned}a & b \\ a & b\end{aligned}
+\aligned	\begin{aligned}a & b \\ a & b\end{aligned}
+\angle-pair	\left\langle x\right\rangle
+\anglebrackets	\left\langle x\right\rangle
+\Big{	\Big\{
+\Big}	\Big\}
+\bmatrix	\begin{bmatrix}a & b \\ a & b\end{bmatrix}
+\Bmatrix	\begin{Bmatrix}a & b \\ a & b\end{Bmatrix}
+\boxed-container	\boxed{x}
+\bra\ket	\braket{x|y}
+\brace-empty-pair	\left\{ x\right.
+\brace-pair	\left\{ x\right\}
+\bracket	\left[ x\right]
+\bracket-pair	\left[ x\right]
+\ceil-pair	\left\lceil x\right\rceil
+\ceiling	\left\lceil x\right\rceil
+\cuberoot	\sqrt[3]{x}
+\dirac-bracket	\bra{x}
+\downarrow-pair	\left\downarrow x\right\downarrow
+\Downarrow-pair	\left\Downarrow x\right\Downarrow
+\empty-brace-pair	\left. x\right\}
+\floor	\left\lfloor x\right\rfloor
+\floor-pair	\left\lfloor x\right\rfloor
+\fourthroot	\sqrt[4]{x}
+\gather	\begin{gathered}a+b \\ c+d\end{gathered}
+\gathered	\begin{gathered}a+b \\ c+d\end{gathered}
+\index	a_{x}
+\inline-boxed	\boxed{x}
+\inline-math	{\textstyle x}
+\left{	\left\{ x\right.
+\left\angle	\left\langle x\right.
+\math-container	{\displaystyle x}
+\math-mode-group	{x}
+\multiline	\begin{gathered}a+b \\ c+d\end{gathered}
+\norm	\left\Vert x\right\Vert
+\ocirc	\mathring{x}
+\over-left-right-arrow	\overleftrightarrow{x}
+\paren	\left( x\right)
+\paren-pair	\left( x\right)
+\parenthesis-pair	\left( x\right)
+\power	a^{x}
+\power-index	a^{x}_{x}
+\right}	\left.x\right\}
+\right\angle	\left.x\right\rangle
+\ring	\mathring{x}
+\smallmatrix	\begin{smallmatrix}a & b \\ a & b\end{smallmatrix}
+\sub-script	a_{x}
+\super-script	a^{x}
+\text-mode-group	\text{x}
+\text-mode-group-inline	\text{x}
+\uparrow-pair	\left\uparrow x\right\uparrow
+\Uparrow-pair	\left\Uparrow x\right\Uparrow
+\updownarrow-pair	\left\updownarrow x\right\updownarrow
+\Updownarrow-pair	\left\Updownarrow x\right\Updownarrow
+\vert-pair	\left| x\right|
+\Vert-pair	\left\Vert x\right\Vert
+\vmatrix	\begin{vmatrix}a & b \\ a & b\end{vmatrix}
+\Vmatrix	\begin{Vmatrix}a & b \\ a & b\end{Vmatrix}

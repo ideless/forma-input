@@ -1,0 +1,115 @@
+# Radicals
+\sqrt{x}+\sqrt{y}+\sqrt{2}
+\sqrt[3]{x}+\sqrt[n]{a}+\sqrt[12]{b}
+\sqrt{x^2+y^2}
+\sqrt{\frac{a}{b}}
+\sqrt[3]{\frac{1+x}{1-x}}
+\sqrt{1+\sqrt{1+x}}
+\sqrt{\sqrt{x}}+\sqrt{\sqrt{\sqrt{x}}}
+\sqrt{a_i^2+b_i^2}
+x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}
+\frac{1}{\sqrt{2\pi}}e^{-x^2/2}
+# Scripts
+a^2+b^2=c^2
+x_i+y_j=z_k
+x_i^2+y_j^2=z_k^2
+a_{n+1}=a_n+d
+e^{i\pi}+1=0
+2^{2^{2^x}}
+A_{i_j}+x_{i+1}^{n-1}
+f^2+T_i+V_n^2+Y^k
+\alpha^2+\beta^2=\gamma^2
+(x+y)^n=\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}
+# Fractions
+\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}
+\frac{1+x^2}{1-x^2}
+\frac{\frac{a}{b}}{\frac{c}{d}}
+1+\frac{1}{1+\frac{1}{1+x}}
+\binom{n}{k}=\frac{n!}{k!(n-k)!}
+\dfrac{1}{2}+\tfrac{1}{2}=1
+\frac{\partial^2 f}{\partial x\partial y}
+\frac{d}{dx}x^n=nx^{n-1}
+# Operators
+\sum_{i=1}^n i=\frac{n(n+1)}{2}
+\sum_{n=0}^{\infty}r^n=\frac{1}{1-r}
+\prod_{k=1}^n k=n!
+\sum_{i=1}^n\sum_{j=1}^m a_{ij}
+\bigcup_{i=1}^n A_i
+\lim_{x\to0}\frac{\sin x}{x}=1
+\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n=e
+\min_{x\in X} f(x)+\max_{y\in Y}g(y)
+\int_0^1 x^2\,dx=\frac{1}{3}
+\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt{\pi}
+\iint_D f(x,y)\,dx\,dy
+\oint_C F\cdot dr=0
+\int_a^b\int_c^d f(x,y)\,dy\,dx
+\sum\nolimits_{k=0}^n a_k+\int\limits_0^1 f
+# Functions and spacing
+\sin^2 x+\cos^2 x=1
+\sin(x+y)=\sin x\cos y+\cos x\sin y
+\log_2 x+\ln x
+f(x)=x^2-2x+1
+x=-y+3(-z)
+-1\le x\le1
+a,b,c,\ldots,z
+a:b=c:d
+a\cdot b\times c\div d
+x\in A\cap B\subseteq C
+\forall x\in X,\quad x\ne0
+a\to b\Rightarrow c\iff d
+p(x\mid y)=\frac{p(y\mid x)p(x)}{p(y)}
+n!=1\cdot2\cdots n
+a\,b\:c\;d\!e\quad f
+# Delimiters
+(x+y)(x-y)=x^2-y^2
+\left(\frac{a}{b}\right)^2
+\left[\frac{1}{1+x}\right]_0^1
+\left\{\frac{x}{y}\right\}
+\left\langle u,v\right\rangle
+\left|x-y\right|\le|x|+|y|
+\left\lfloor x\right\rfloor+\left\lceil y\right\rceil
+\left(\sum_{k=1}^n a_k\right)^2
+# Accents and type
+\hat{x}+\bar{y}+\tilde{z}
+\dot{x}+\ddot{x}+\vec{v}
+\widehat{ABC}+\widetilde{xy}
+\overline{a+b}+\underline{xy}
+\overrightarrow{AB}+\overrightarrow{BC}
+\underbrace{1+\cdots+1}_{n}=n
+\overbrace{a+b+c}^{S}
+x\overset{?}{=}y
+\mathbb{R}^n\to\mathbb{C}
+\mathbf{v}=\boldsymbol{\alpha}+\mathbf{u}
+\mathcal{F}(x)+\mathfrak{g}
+x>0\quad\text{for all }x\in A
+\operatorname{rank}(A)=n
+# Matrices
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}
+\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc
+\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
+f(x)=\begin{cases}x^2&x\ge0\\-x&x<0\end{cases}
+\begin{aligned}a&=b+c\\d&=e-f\end{aligned}
+\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+# Arrows
+A\xrightarrow{f}B\xrightarrow{g}C
+A\xleftarrow{g}B
+X\xrightarrow{n\to\infty}Y
+X\xleftarrow{a+b+c}Y
+A\xrightarrow[g]{f}B
+A\xrightarrow[a+b+c]{x}B
+A\xleftarrow[i]{\text{inverse}}B
+A\xrightarrow{\frac{a}{b}}B
+X\xrightarrow[0]{}Y
+A\xleftrightarrow[g]{f}B
+A\xRightarrow{f}B\xLeftarrow{g}C
+A\xLeftrightarrow[b]{a+b}B
+A\xhookrightarrow{i}B\xhookleftarrow{j}C
+X\xmapsto{f}Y
+x\xmapsto[x>0]{x^2+1}y
+A\xlongequal{a+b}B
+A\xrightharpoonup{abc}B\xleftharpoondown{x}C
+A\xleftharpoonup{abc}B\xrightharpoondown{x}C
+A\xrightleftharpoons[k_2]{k_1}B
+A\xleftrightharpoons[b]{a+b+c}B
+X\xrightarrow{\text{composition}}Y

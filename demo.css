@@ -1,0 +1,415 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f8fc;
+  color: #1b253d;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+button:hover {
+  background: #e9effb;
+  color: #244bb7;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button:focus-visible {
+  outline: 2px solid #325df2;
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+.defs {
+  display: none;
+}
+.wrap {
+  max-width: 1000px;
+  width: calc(100% - 80px);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e6e9f0;
+}
+header .wrap,
+.logo,
+.heading,
+.foot,
+.actions,
+.actions h2,
+.zoom {
+  display: flex;
+  align-items: center;
+}
+header .wrap {
+  height: 72px;
+  max-width: 1240px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 680;
+  letter-spacing: -0.9px;
+  gap: 9px;
+}
+.logo svg {
+  height: 34px;
+  width: 34px;
+  color: #385ce6;
+}
+.sub {
+  color: #69748b;
+  border-left: 1px solid #d7dce6;
+  margin-left: 19px;
+  padding-left: 19px;
+}
+#keys {
+  margin-left: auto;
+  color: #434f67;
+}
+#keys svg {
+  width: 19px;
+  height: 19px;
+}
+main {
+  padding: clamp(36px, 6.2vh, 76px) 0 60px;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(22px, 3.4vw, 32px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -1.15px;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+#new,
+#copySource {
+  background: #365add;
+  color: white;
+  padding: 10px 16px;
+  box-shadow: 0 1px 2px #1f39811a;
+  border-radius: 8px;
+}
+#new:hover,
+#copySource:hover {
+  background: #294bc8;
+}
+.panel {
+  background: white;
+  border: 1px solid #dce1ec;
+  border-radius: 16px;
+  box-shadow:
+    0 4px 16px #18295206,
+    0 1px 2px #18295206;
+}
+.fm-input {
+  border: none;
+  border-radius: 16px 16px 0 0;
+  --fm-size: 42px;
+  --fm-height: clamp(215px, 27vh, 330px);
+  color: #111a30;
+  z-index: 2;
+}
+.fm-bar {
+  padding: 13px 22px;
+  color: #303c57;
+}
+.fm-group:last-child {
+  margin-left: auto;
+}
+.fm-bar .fm-btn {
+  min-width: 43px;
+}
+.fm-group:last-child:before {
+  display: none;
+}
+.foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: #707d95;
+  padding: 0 23px 16px;
+}
+.foot label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #52617c;
+  cursor: pointer;
+  padding: 6px 0;
+}
+#inline {
+  margin: 0;
+  accent-color: #365add;
+  cursor: inherit;
+}
+kbd {
+  display: inline-block;
+  border-radius: 5px;
+  border: 1px solid #d9dfe9;
+  box-shadow: 0 1px 1px #0001;
+  padding: 2px 6px;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #495978;
+  background: white;
+}
+.zoom {
+  color: #52617c;
+  gap: 2px;
+}
+.zoom button {
+  padding: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.latex {
+  background: #f8faff;
+  border-top: 1px solid #e1e6f1;
+  padding: 16px 24px 24px;
+  border-radius: 0 0 16px 16px;
+}
+.actions {
+  gap: 6px;
+  color: #47536a;
+  font-size: 13px;
+}
+.actions h2 {
+  margin-right: auto;
+  gap: 10px;
+  color: #26334c;
+  font-size: 15px;
+}
+.actions h2 svg {
+  color: #395fe0;
+}
+#copySource {
+  padding: 7px 12px;
+  background: white;
+  color: #34415a;
+  border: 1px solid #d7dfec;
+}
+#copySource:hover {
+  color: #284ec4;
+  background: #f0f5ff;
+}
+#output,
+#source {
+  font:
+    15px/1.7 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #29324d;
+  margin-top: 12px;
+}
+#output {
+  display: block;
+  min-height: 26px;
+  user-select: all;
+}
+#output:empty:before {
+  content: 'LaTeX output will appear here';
+  color: #778297;
+  font: 14px system-ui;
+}
+#output span {
+  color: #3859cd;
+}
+#source {
+  border: 1px solid #b7c5dc;
+  width: 100%;
+  resize: vertical;
+  border-radius: 7px;
+  padding: 9px;
+  outline-color: #385ce6;
+}
+#error {
+  color: #ac302b;
+  margin-top: 6px;
+}
+.examples {
+  margin-top: 36px;
+}
+.examples h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+#samples {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+#samples button {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  background: white;
+  border: 1px solid #dfe4ed;
+  border-radius: 12px;
+  padding: 18px 6px 14px;
+  transition:
+    border-color 0.16s,
+    box-shadow 0.16s;
+  min-width: 0;
+  font-size: 13px;
+  color: #53617b;
+}
+#samples button:hover {
+  border-color: #88a2fc;
+  box-shadow: 0 2px 8px #4869d813;
+  color: #365add;
+}
+#samples math {
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 65px;
+  color: #1c2b47;
+  width: 100%;
+  margin: 0;
+}
+#samples mtd {
+  padding: 0.1em 0.3em;
+}
+dialog {
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  width: min(92%, 470px);
+  color: inherit;
+  box-shadow: 0 20px 80px #0002;
+}
+dialog::backdrop {
+  background: #0e1e4250;
+}
+#help h2 {
+  font-size: 20px;
+}
+#close {
+  font-size: 24px;
+  padding: 0 10px;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 15px 4px;
+  margin: 22px 0 5px;
+}
+dd {
+  margin: 0;
+  text-align: right;
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: calc(100% - 40px);
+  }
+  #samples {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fm-bar {
+    padding: 10px;
+  }
+  .fm-bar .fm-btn {
+    min-width: 36px;
+  }
+}
+@media (max-width: 590px) {
+  .wrap {
+    width: calc(100% - 26px);
+  }
+  header .wrap {
+    height: 60px;
+  }
+  .sub {
+    display: none;
+  }
+  #keys {
+    padding-right: 0;
+  }
+  main {
+    padding-top: 26px;
+  }
+  .heading {
+    margin-bottom: 16px;
+  }
+  #new {
+    padding: 8px;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .foot {
+    padding: 0 12px 12px;
+  }
+  .latex {
+    padding: 12px 13px 17px;
+  }
+  .fm-input {
+    --fm-height: 185px;
+  }
+  .examples {
+    margin-top: 24px;
+  }
+  #samples {
+    gap: 10px;
+  }
+  #samples math {
+    font-size: 16px;
+  }
+  #samples button {
+    padding: 9px 3px;
+  }
+  #output,
+  #source {
+    font-size: 13px;
+  }
+}
+@media (max-width: 470px) {
+  .foot > span {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma · Formula playground</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 16H3V4a1 1 0 0 1 1-1h12v1" />
+      </symbol>
+      <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16zM14 6l4 4" /></symbol>
+      <symbol id="keyboard" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="3" />
+        <path
+          d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"
+        />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" /></symbol>
+    </svg>
+    <header>
+      <div class="wrap">
+        <div class="logo">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="currentColor" stroke="none" />
+            <path d="M9 27q5 5 8-8l1-4q3-12 9-6M12 17h12" stroke="white" stroke-width="3" /></svg
+          >Forma
+        </div>
+        <span class="sub">Formula input</span>
+        <button id="keys">
+          <svg><use href="#keyboard" /></svg>Shortcuts
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="heading">
+        <h1>Formula playground</h1>
+        <button id="new">
+          <svg><use href="#plus" /></svg>New formula
+        </button>
+      </section>
+      <div class="panel">
+        <div id="input"></div>
+        <div class="foot">
+          <span>Type <kbd>\</kbd> for commands</span>
+          <label><input type="checkbox" id="inline" /> Inline math</label>
+          <div class="zoom">
+            <button id="out" aria-label="Zoom out">
+              <svg><use href="#minus" /></svg></button
+            ><button id="reset" title="Reset zoom">100%</button
+            ><button id="in" aria-label="Zoom in">
+              <svg><use href="#plus" /></svg>
+            </button>
+          </div>
+        </div>
+        <section class="latex">
+          <div class="actions">
+            <h2>
+              <svg><use href="#code" /></svg>LaTeX
+            </h2>
+            <button id="cancel" hidden>Cancel</button
+            ><button id="editSource">
+              <svg><use href="#edit" /></svg><span>Edit</span>
+            </button>
+            <button id="copySource">
+              <svg><use href="#copy" /></svg><span>Copy</span>
+            </button>
+          </div>
+          <code id="output"></code>
+          <textarea id="source" aria-label="LaTeX source" spellcheck="false" rows="3" hidden></textarea>
+          <p role="alert" id="error" hidden></p>
+        </section>
+      </div>
+      <section class="examples">
+        <h2>Examples</h2>
+        <div id="samples"></div>
+      </section>
+    </main>
+    <dialog id="help">
+      <div class="actions">
+        <h2>Keyboard shortcuts</h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <dl>
+        <dt>Find a symbol or template</dt>
+        <dd><kbd>\</kbd></dd>
+        <dt>Insert a fraction</dt>
+        <dd><kbd>\fr</kbd> <kbd>Enter</kbd></dd>
+        <dt>Wrap a selection in a root</dt>
+        <dd><kbd>\sq</kbd> <kbd>Enter</kbd></dd>
+        <dt>Insert an indexed root</dt>
+        <dd><kbd>\sq</kbd> <kbd>Shift Enter</kbd></dd>
+        <dt>Leave the radicand</dt>
+        <dd><kbd>Tab</kbd></dd>
+        <dt>Add limits to a sum or integral</dt>
+        <dd><kbd>\sum</kbd> <kbd>Shift Enter</kbd></dd>
+        <dt>Insert a brace with a label</dt>
+        <dd><kbd>\underbrace</kbd> <kbd>Shift Enter</kbd></dd>
+        <dt>Label both sides of an arrow</dt>
+        <dd><kbd>\to</kbd> <kbd>Shift Enter</kbd></dd>
+        <dt>Preview and insert LaTeX</dt>
+        <dd><kbd>\from-latex</kbd> <kbd>Enter</kbd></dd>
+        <dt>Power or subscript</dt>
+        <dd><kbd>^</kbd> <kbd>_</kbd></dd>
+        <dt>Next or previous slot</dt>
+        <dd><kbd>Tab</kbd> <kbd>Shift Tab</kbd></dd>
+        <dt>Move between rows</dt>
+        <dd><kbd>↑</kbd> <kbd>↓</kbd></dd>
+        <dt>Leave a structure or cancel search</dt>
+        <dd><kbd>Esc</kbd></dd>
+        <dt>Add a matrix row</dt>
+        <dd><kbd>Enter</kbd></dd>
+        <dt>Remove a row or column from a cell start</dt>
+        <dd><kbd>⌫</kbd> <kbd>Tab</kbd> <kbd>⌫</kbd></dd>
+        <dt>Undo or redo</dt>
+        <dd><kbd>⌘ / Ctrl Z</kbd> <kbd>⇧ Z</kbd></dd>
+      </dl>
+    </dialog>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>

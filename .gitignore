@@ -1,0 +1,13 @@
+node_modules/
+dist/
+demo-dist/
+test-results/
+playwright-report/
+.DS_Store
+browser-check.html
+playground.html
+*.tgz
+*.tsbuildinfo
+*.log
+__pycache__/
+.venv/

@@ -1,0 +1,1058 @@
+@font-face {
+  font-family: FormaMath;
+  src: url(./fonts/NewCMMath-Regular.otf) format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: FormaText;
+  src: url(./fonts/FormaText.otf) format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: FormaScript;
+  src: url(./fonts/FormaScript.otf) format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: FormaScriptScript;
+  src: url(./fonts/FormaScriptScript.otf) format('opentype');
+  font-display: swap;
+}
+.fm-input {
+  --fm-accent: #315be9;
+  --fm-light: #edf2ff;
+  --fm-border: #dce0ea;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  background: white;
+  color: #191f31;
+  border-radius: 14px;
+  border: 1px solid var(--fm-border);
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+.fm-input * {
+  box-sizing: border-box;
+}
+.fm-input [hidden] {
+  display: none !important;
+}
+.fm-input math,
+.fm-math,
+.fm-glyph {
+  font-family: FormaMath, math;
+  -webkit-font-smoothing: antialiased;
+  line-height: normal;
+  font-weight: normal;
+  font-style: normal;
+}
+.fm-text,
+mi.fm-function {
+  font-family: FormaText, FormaMath, serif;
+}
+.fm-space {
+  width: 0.333em;
+}
+.fm-input math {
+  margin: 0;
+}
+/* Let the font supply the script and scriptscript scales. TeX stops
+   shrinking at scriptscript, even for a third or fourth nested slot. */
+:is(mrow, mfrac)[data-math-style] {
+  --fm-letter-font: FormaMath;
+  font-size: math;
+  math-depth: 0;
+  math-style: compact;
+}
+:is(mrow, mfrac)[data-math-style='display'] {
+  math-style: normal;
+}
+/* Use the font's ssty alternates for script glyphs. Leave the parent
+   boxes on the complete font so layout still uses its MATH table. */
+mrow[data-math-style='script'] {
+  math-depth: 1;
+  --fm-letter-font: FormaScript, FormaMath;
+}
+mrow[data-math-style='scriptscript'] {
+  math-depth: 2;
+  --fm-letter-font: FormaScriptScript, FormaMath;
+}
+mrow[data-math-style] :is(mi, mn, mo[stretchy='false']):not(.fm-function, [data-operator]) {
+  font-family: var(--fm-letter-font), math;
+}
+/* MathML grants both signs a thin space between consecutive operators.
+   TeX inserts just one, and none after an opening fence or relation. */
+mrow[data-math-style]
+  :is(mo:not(.fm-unary), :has(> mo[data-operator]))
+  + :is(mo[data-operator], :has(> mo[data-operator])) {
+  margin-inline-start: -0.1667em;
+}
+/* Thin space between a named operator and its argument. */
+:is(mi, mn, msup, msub, msubsup, .fm-unary):not(.fm-function) + .fm-function {
+  margin-inline-start: 0.1667em;
+}
+.fm-function:has(+ :is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup)) {
+  margin-inline-end: 0.1667em;
+}
+/* MathML applies the 0.12em stack gap to named operators. TeX uses
+   the 0.167em lower limit gap, with the limit set at 70% size. */
+:is(munder, munderover).fm-function > :nth-child(2),
+munder.fm-stack > :last-child {
+  padding-top: 0.067em;
+}
+/* The upper limit gap is 0.2em. */
+mover.fm-stack > :last-child {
+  padding-bottom: 0.11429em;
+}
+/* TeX reserves 1.2pt on each side of a fraction. Chromium already
+   includes a pixel on each side of the rule. */
+mrow:is([data-math-style], [data-pair]) > mfrac {
+  margin-inline: max(0px, 0.12em - 1px);
+}
+mrow[data-math-style='script'] > mfrac:not([data-math-style]) {
+  margin-inline: max(0px, 0.1714em - 1px);
+}
+mrow[data-math-style='scriptscript'] > mfrac:not([data-math-style]) {
+  margin-inline: max(0px, 0.24em - 1px);
+}
+.fm-overline {
+  padding-top: 0.12em;
+  border-top: max(1px, 0.04em) solid currentColor;
+}
+.fm-underline {
+  padding-bottom: 0.12em;
+  border-bottom: max(1px, 0.04em) solid currentColor;
+}
+/* Both labels size the same column. The shaft ends on the baseline of
+   the first track, so its center is on the 0.25em math axis. */
+.fm-arrow {
+  display: grid;
+  grid-template-columns: minmax(1em, auto);
+  /* TeX adds 5.5mu and 8.5mu to the sides of a single-arrow label. */
+  --fm-arrow-start: 0.30556em;
+  --fm-arrow-end: 0.47222em;
+  --fm-arrow-clearance: 0em;
+}
+/* A grid needs explicit relation spacing between neighboring atoms. */
+:where(:not(mspace:first-child, [fence]:first-child)) + .fm-arrow {
+  margin-inline-start: 0.2778em;
+}
+.fm-arrow:where(:not(:last-child, :has(+ [fence]:last-child))) {
+  margin-inline-end: 0.2778em;
+}
+:is([data-math-style='script'], [data-math-style='scriptscript']) > .fm-arrow {
+  margin-inline: 0;
+}
+.fm-arrow > mo {
+  display: block;
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  height: 0.5em;
+}
+.fm-arrow > mo > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.fm-arrow > mrow {
+  justify-self: center;
+  margin-inline: var(--fm-arrow-start) var(--fm-arrow-end);
+}
+.fm-arrow > :last-child {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin-block-end: calc(1.014em + var(--fm-arrow-clearance));
+}
+.fm-arrow > :nth-child(2):not(:last-child) {
+  grid-area: 2 / 1;
+  margin-block-start: calc(0.253em + var(--fm-arrow-clearance));
+}
+.fm-arrow[data-glyph='↦'] {
+  grid-template-columns: minmax(1.04em, auto);
+}
+.fm-arrow:is(
+  [data-glyph='←'],
+  [data-glyph='↽'],
+  [data-glyph='↼'],
+  [data-glyph='↩'],
+  [data-glyph='↪'],
+  [data-glyph='↔'],
+  [data-glyph='⇋'],
+  [data-glyph='⇆']
+) {
+  --fm-arrow-start: 0.47222em;
+  --fm-arrow-end: 0.30556em;
+}
+.fm-arrow:is([data-glyph='⇋'], [data-glyph='⇌'], [data-glyph='⇆'], [data-glyph='⇄']) {
+  --fm-arrow-clearance: 0.12em;
+}
+munderover.fm-arrow:is([data-glyph='⇋'], [data-glyph='⇌'], [data-glyph='⇆'], [data-glyph='⇄'])
+  > :nth-child(2) {
+  margin-inline: var(--fm-arrow-end) var(--fm-arrow-start);
+}
+.fm-arrow:is([data-glyph='↔'], [data-glyph='⇔']) {
+  grid-template-columns: minmax(1.222em, auto);
+}
+.fm-arrow:is([data-glyph='↩'], [data-glyph='↪']) {
+  grid-template-columns: minmax(1.111em, auto);
+}
+/* A downward harpoon has no stroke above its shaft. Double arrows
+   extend 0.01em farther than single arrows on each side of the axis. */
+.fm-arrow:is([data-glyph='↽'], [data-glyph='⇁']) > :last-child {
+  margin-block-end: 0.67143em;
+}
+.fm-arrow:is([data-glyph='⇐'], [data-glyph='⇔'], [data-glyph='⇒']) {
+  --fm-arrow-clearance: 0.01429em;
+}
+/* extarrows adds 5mu at each end and a 0.333em text space at the head. */
+.fm-arrow:is([data-glyph='⇐'], [data-glyph='⇔']) {
+  --fm-arrow-start: 0.75349em;
+  --fm-arrow-end: 0.27778em;
+}
+.fm-arrow[data-glyph='⇒'] {
+  --fm-arrow-start: 0.27778em;
+  --fm-arrow-end: 0.75349em;
+}
+.fm-arrow[data-glyph='⇔'] {
+  --fm-arrow-end: 0.75349em;
+}
+.fm-arrow[data-glyph='='] {
+  --fm-arrow-clearance: -0.204em;
+  --fm-arrow-start: 0.5em;
+  --fm-arrow-end: 0.5em;
+}
+/* Chromium leaves a tilde at its single-character width. Stretch the
+   tapered outline of a New CM wide tilde to fit the nucleus. */
+.fm-widetilde {
+  display: grid;
+  position: relative;
+  padding-top: 0.326em;
+}
+.fm-widetilde::before {
+  content: '';
+  position: absolute;
+  inset: 0 7% auto;
+  height: 0.214em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 931 214' preserveAspectRatio='none'%3E%3Cpath d='M2 194 Q90 57 215 38 C390 0 555 157 704 118 Q850 92 908 6 Q930 -9 929 20 Q840 157 716 176 C540 214 376 57 227 96 Q81 122 24 208 Q0 223 2 194Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.fm-accent > :first-child {
+  padding-top: 0.08em;
+}
+/* Account for the 0.04em accent gap that MathML reserves above the
+   mark and for the slant of an italic nucleus. */
+.fm-accent[data-accent='widehat'] > :first-child {
+  padding-top: 0.12em;
+}
+.fm-accent[data-accent='hat'] > :first-child {
+  padding-top: 0.095em;
+}
+.fm-accent[data-accent='tilde'] > :first-child {
+  padding-top: 0.13em;
+}
+.fm-accent:is([data-accent='dot'], [data-accent='ddot']) > :first-child {
+  padding-top: 0.14em;
+}
+.fm-accent[data-accent='bar'] > :first-child {
+  padding-top: 0.18em;
+}
+.fm-accent:not(.fm-overbrace, .fm-overarrow):has(
+    > mrow > mi:nth-child(2):last-child:not([mathvariant])
+  )
+  > mo {
+  translate: var(--fm-accent-shift, 0.045em);
+}
+/* Chromium can clip a stretched brace at a paint tile boundary because
+   its ink extends far beyond the unstretched operator's layout box. */
+.fm-underbrace,
+.fm-overbrace {
+  transform: translateZ(0);
+}
+.fm-underbrace > :first-child {
+  padding-bottom: 0.06em;
+}
+/* MathML rounds up to the next wider glyph. Allow the overbrace to
+   fall slightly short of the body, keeping the label centered. */
+.fm-overbrace > mo {
+  scale: 0.875 1;
+  translate: 0 0.04em;
+}
+/* Match the short combining arrow over a nucleus, retaining native stretch. */
+.fm-overarrow > mo {
+  font-size: 0.55em;
+  margin-bottom: 0.04em;
+}
+.fm-overarrow > :first-child {
+  padding-top: 0;
+}
+munder > .fm-underbrace {
+  padding-bottom: 0.135em;
+}
+/* The combining vector's attachment is 0.264em left of its zero advance.
+   Keep its box narrow and compensate for half the padding when painting. */
+.fm-vector {
+  padding-left: 0.46em;
+  transform: translate(0.034em, -0.012em);
+}
+/* Chromium reserves the widest stretchy glyph even for a plain (x).
+   Cap the advance without changing how MathML stretches the parentheses. */
+math [data-pair='('] {
+  --fm-paren-width: 0.389em;
+}
+math [data-pair='(']:has(msub, msup, msubsup, msqrt, mroot, mover, munder) {
+  --fm-paren-width: 0.52em;
+}
+math [data-pair='(']:has(mfrac, mtable, munderover, [data-operator], [data-bracket]) {
+  --fm-paren-width: 0.875em;
+}
+math [data-pair='(']:has(> msubsup > [data-operator]) {
+  --fm-paren-width: 0.523em;
+}
+math .fm-binom {
+  --fm-paren-width: 0.875em;
+}
+.fm-binom > mfrac {
+  margin-inline: -1px;
+}
+math .fm-binom:has(> mfrac > [data-math-style='script']) {
+  --fm-paren-width: 0.422em;
+}
+math .fm-binom > mo,
+math [data-pair='('] > mo:is(:first-child, :last-child) {
+  max-width: var(--fm-paren-width);
+}
+math :is([data-pair='|'], [data-pair='\\left|']) > mo:is(:first-child, :last-child) {
+  max-width: 0.278em;
+}
+math
+  [data-pair='\\langle']:not(:has(mfrac, mtable, msqrt, mroot, munderover))
+  > mo:is(:first-child, :last-child) {
+  max-width: 0.39em;
+}
+math
+  :is([data-pair='\\lfloor'], [data-pair='\\lceil']):not(
+    :has(mfrac, mtable, msqrt, mroot, munderover)
+  )
+  > mo:is(:first-child, :last-child) {
+  max-width: 0.445em;
+}
+.fm-bar,
+.fm-gridbar,
+.fm-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fm-bar,
+.fm-gridbar {
+  padding: 12px 16px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.fm-bar {
+  border-bottom: 1px solid #e8ebf2;
+}
+.fm-gridbar {
+  border-top: 1px solid #e8ebf2;
+  justify-content: safe center;
+}
+.fm-group + .fm-group:before {
+  content: '';
+  height: 22px;
+  width: 1px;
+  background: #dce0e9;
+  margin: 0 11px;
+}
+.fm-btn {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background: none;
+  font: inherit;
+  border-radius: 7px;
+  color: inherit;
+  cursor: pointer;
+  min-width: 36px;
+  height: 38px;
+  padding: 0 7px;
+}
+.fm-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.fm-btn:enabled:hover,
+.fm-btn:focus-visible,
+.fm-btn.fm-current,
+.fm-btn[aria-selected='true'] {
+  color: var(--fm-accent);
+  background: var(--fm-light);
+}
+.fm-btn:focus-visible {
+  outline: 2px solid var(--fm-accent);
+}
+.fm-icon {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  min-width: 24px;
+  pointer-events: none;
+}
+.fm-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 21px;
+}
+.fm-icon mtd {
+  padding: 0.04em 0.13em;
+  font-size: 0.7em;
+}
+.fm-icon math:has(.fm-underbrace) {
+  font-size: 16px;
+}
+.fm-bar [data-command='more'] .fm-icon {
+  font: 700 20px system-ui;
+}
+.fm-viewport {
+  display: flex;
+  align-items: center;
+  min-height: var(--fm-height, 140px);
+  padding: 28px 20px;
+  overflow-x: auto;
+  cursor: text;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fm-field {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--fm-size, 32px);
+  margin: auto;
+  min-width: 1px;
+}
+.fm-field > math {
+  width: max-content;
+}
+:is(.fm-field, .fm-math) mtd {
+  padding: 0 0.5em;
+}
+/* Chromium centers a vertical assembly by its ink width, then adds
+   its side bearing again. Move both sides back by half the difference
+   between the advance and ink width, keeping the table and caret fixed.
+   New CM uses single glyphs up to 3em (3.6em for vertical bars). */
+:is(.fm-field, .fm-math) mrow:has(> .fm-pmatrix > mtr:nth-child(3)) > mo {
+  translate: -0.1645em;
+}
+:is(.fm-field, .fm-math) mrow:has(> :is(.fm-bmatrix, .fm-sqcases) > mtr:nth-child(3)) > mo {
+  translate: -0.1705em;
+}
+:is(.fm-field, .fm-math)
+  mrow:has(> :is(.fm-Bmatrix, .fm-cases, .fm-drcases) > mtr:nth-child(3))
+  > mo {
+  translate: -0.147em;
+}
+:is(.fm-field, .fm-math) mrow:has(> .fm-vmatrix > mtr:nth-child(4)) > mo {
+  translate: -0.145em;
+}
+:is(.fm-field, .fm-math) mrow:has(> .fm-Vmatrix > mtr:nth-child(4)) > mo {
+  translate: -0.156em;
+}
+:is(.fm-field, .fm-math) mtd:first-child {
+  padding-left: 0;
+}
+:is(.fm-field, .fm-math) mtd:last-child {
+  padding-right: 0;
+}
+:is(.fm-field, .fm-math) .fm-aligned > mtr + mtr > mtd {
+  padding-top: 0.3em;
+}
+/* An aligned pair shares a single alignment point at the relation. */
+:is(.fm-field, .fm-math) .fm-aligned > mtr > mtd:nth-child(odd) {
+  padding-right: 0;
+}
+:is(.fm-field, .fm-math) .fm-aligned > mtr > mtd:nth-child(even) {
+  padding-left: 0;
+}
+.fm-cases {
+  margin-inline-end: 0.12em;
+}
+math mrow:has(> .fm-bmatrix > mtr:nth-child(2):last-child) > mo {
+  max-width: 0.528em;
+}
+/* Italic correction of the 2.4em left bracket in New CM. */
+math mrow:has(> .fm-bmatrix > mtr:nth-child(2):last-child) > mo:first-child {
+  margin-inline-end: 0.009em;
+}
+:is(.fm-field, .fm-math) .fm-smallmatrix {
+  margin-inline: 0.167em;
+}
+.fm-smallmatrix > mtr > mtd {
+  padding: 0 0.139em;
+}
+.fm-smallmatrix > mtr + mtr > mtd {
+  padding-top: 0.15em;
+}
+math [data-pair='(']:has(> .fm-smallmatrix) {
+  --fm-paren-width: 0.422em;
+}
+math mrow:has(> .fm-pmatrix > mtr:only-child, > .fm-pmatrix > mtr:nth-child(2):last-child) > mo {
+  max-width: 0.74em;
+}
+.fm-empty {
+  outline: 1px dashed #9aa9c3;
+  background: #f4f6fb;
+}
+.fm-input:focus-within .fm-active {
+  outline: 1px solid #b3c6fc;
+  outline-offset: 2px;
+  background: rgba(74, 112, 237, 0.045);
+}
+.fm-selected {
+  background: #bdd5ff !important;
+}
+.fm-keyboard,
+.fm-caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  margin: 0;
+  resize: none;
+  overflow: hidden;
+}
+.fm-keyboard {
+  opacity: 0;
+  font-size: 16px;
+}
+.fm-caret {
+  width: 2px;
+  background: var(--fm-accent);
+  transform: translateX(-1px);
+  animation: fm-blink 1.06s steps(1) infinite;
+}
+@keyframes fm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-caret {
+    animation: none;
+  }
+}
+.fm-menu {
+  position: absolute;
+  width: min(314px, calc(100vw - 22px));
+  z-index: 30;
+  background: white;
+  border: 1px solid var(--fm-border);
+  box-shadow:
+    0 8px 32px #1b295824,
+    0 2px 5px #1b29580c;
+  border-radius: 11px;
+}
+.fm-query {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e8ebf2;
+  display: flex;
+  gap: 6px;
+  color: var(--fm-accent);
+  font:
+    15px ui-monospace,
+    monospace;
+  overflow: hidden;
+}
+.fm-prompt,
+.fm-hint,
+.fm-none {
+  color: #66718c;
+  font: 13px system-ui;
+}
+.fm-hint,
+.fm-none {
+  padding: 10px 14px;
+}
+.fm-hint {
+  border-top: 1px solid #e8ebf2;
+  white-space: pre;
+  font-size: 12px;
+}
+.fm-results {
+  padding: 5px;
+  max-height: min(260px, 31vh);
+  overflow: auto;
+  position: relative;
+  overscroll-behavior: contain;
+}
+.fm-results button {
+  width: 100%;
+  justify-content: space-between;
+  font:
+    14px ui-monospace,
+    monospace;
+  padding: 0 12px;
+  height: 41px;
+}
+.fm-glyph {
+  font-size: 21px;
+}
+.fm-status {
+  position: absolute;
+  clip-path: inset(100%);
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+@media (max-width: 660px) {
+  .fm-bar {
+    padding: 8px;
+  }
+  .fm-group + .fm-group:before {
+    margin: 0 6px;
+  }
+  .fm-group {
+    gap: 1px;
+  }
+  .fm-viewport {
+    padding: 22px 14px;
+  }
+}
+.fm-tabs {
+  display: flex;
+  gap: 2px;
+  justify-content: space-between;
+  padding: 5px 4px;
+  border-bottom: 1px solid #e8ebf2;
+}
+.fm-tabs .fm-btn {
+  font-size: 11px;
+  padding: 0 5px;
+  height: 26px;
+  min-width: 0;
+}
+.fm-tabs [aria-pressed='true'] {
+  background: var(--fm-light);
+  color: var(--fm-accent);
+}
+.fm-input:focus-within {
+  z-index: 10;
+}
+.fm-query span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fm-input .fm-menu {
+  width: min(370px, calc(100vw - 20px));
+}
+.fm-tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.fm-expand {
+  margin-left: auto;
+  margin-right: 12px;
+  color: #6e83ad;
+  font-size: 16px;
+}
+.fm-context {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  position: absolute;
+  z-index: 25;
+  background: #fff;
+  border: 1px solid var(--fm-border);
+  box-shadow: 0 3px 14px #23315422;
+  border-radius: 9px;
+  padding: 4px;
+  max-width: calc(100vw - 16px);
+  overflow: auto;
+  font: 13px system-ui;
+  white-space: nowrap;
+}
+.fm-context .fm-btn {
+  height: 31px;
+  min-width: 28px;
+}
+.fm-context .fm-btn[aria-pressed='true'] {
+  color: var(--fm-accent);
+  background: var(--fm-light);
+}
+.fm-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  max-height: 50vh;
+}
+.fm-vertical .fm-btn {
+  justify-content: flex-start;
+  min-width: 165px;
+  padding: 0 12px;
+}
+.fm-vertical [data-grid-action='row-'] {
+  border-top: 1px solid var(--fm-border);
+  border-radius: 0;
+}
+.fm-size {
+  font-size: 12px;
+  color: #50607a;
+  min-width: 36px;
+  text-align: center;
+}
+.fm-field [data-operator] {
+  cursor: pointer;
+}
+.fm-field [data-operator]:hover {
+  color: var(--fm-accent);
+  background: var(--fm-light);
+}
+.fm-warning {
+  padding: 8px;
+  color: #903729;
+  background: #fff6f1;
+  font-size: 13px;
+  text-align: center;
+}
+.fm-field .fm-danger {
+  background: #ffe2d9 !important;
+  outline: 1px solid #d56e58;
+}
+.fm-optional:not(.fm-active) {
+  outline: none;
+  background: transparent;
+}
+.fm-optional:not(.fm-active) > mspace {
+  display: none;
+}
+.fm-field mtd.fm-selected {
+  background: #d9e7ff !important;
+}
+
+/* TeX splits the smallest radical's spare height above and below the
+   radicand. Subtract the rule and the style's minimum gap from 1em.
+   The grid takes its baseline from the math row and grows for tall content. */
+.fm-radicand {
+  --fm-root-gap: 0.092em;
+  display: grid;
+  align-content: center;
+  min-height: calc(1em - var(--fm-root-gap));
+  /* New Computer Modern has 1, 1.2, 1.4, 1.8, 2.4 and 3em signs.
+     Center the row in the next available size, leaving larger assemblies
+     to MathML. Engines without calc-size still center the smallest sign. */
+  height: calc-size(
+    max-content,
+    max(
+      size,
+      clamp(1em, round(up, size + var(--fm-root-gap), 0.2em), 1.4em) +
+        clamp(0em, round(up, size + var(--fm-root-gap) - 1.4em, 0.4em), 0.4em) +
+        clamp(0em, round(up, size + var(--fm-root-gap) - 1.8em, 0.6em), 1.2em) - var(--fm-root-gap)
+    )
+  );
+}
+.fm-radicand:has(> [data-math-style='display']) {
+  --fm-root-gap: 0.19em;
+}
+/* Chromium reserves the widest radical even for the short 0.833em glyph. */
+.fm-radical {
+  width: calc-size(max-content, size - 0.055em);
+  /* Chromium paints the sign below its box. Raise it and its index
+     together, leaving the body and surrounding line on their baselines. */
+  --fm-root-lift: 0.03em;
+  translate: 0 calc(-1 * var(--fm-root-lift));
+}
+/* Indexed roots and powers need less lift than plain square roots. */
+.fm-radical:has(msup, msubsup),
+mroot.fm-radical {
+  --fm-root-lift: 0.02em;
+}
+.fm-radical > .fm-radicand {
+  translate: 0 var(--fm-root-lift);
+}
+.fm-short-radical,
+.fm-radical:not(
+  :has(
+    msub,
+    msup,
+    msubsup,
+    msqrt,
+    mroot,
+    mfrac,
+    mtable,
+    mover,
+    munder,
+    munderover,
+    [data-operator],
+    [fence]
+  )
+) {
+  width: calc-size(max-content, size - 0.222em);
+}
+/* MathML caps the negative kern after a degree at its width. Expand
+   the index box by the font's 0.556em kern and cancel the extra advance.
+   The degree then starts at the native 0.278em offset for any width. */
+mroot.fm-radical {
+  margin-inline-start: -0.556em;
+}
+mroot.fm-radical > :last-child {
+  margin-inline-start: 1.112em;
+  /* Lower the half-size degree slightly, keeping it clear of the hook. */
+  translate: 0 0.01em;
+}
+.fm-field .fm-add-slot {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  min-width: 0;
+  width: clamp(13px, 0.72em, 28px);
+  height: clamp(13px, 0.72em, 28px);
+  padding: 0;
+  font:
+    500 var(--fm-slot-size)/1 system-ui,
+    sans-serif;
+  color: #788291;
+  background: #fafbfc;
+  border: 1px solid #cbd0d8;
+  border-radius: 2px;
+}
+.fm-add-slot::before,
+.fm-add-slot::after {
+  content: '';
+  position: absolute;
+  width: 62%;
+  height: clamp(1.5px, 0.07em, 2px);
+  background: currentColor;
+  border-radius: 1px;
+}
+.fm-add-slot::after {
+  transform: rotate(90deg);
+}
+.fm-field .fm-add-slot:hover {
+  border-color: var(--fm-accent);
+}
+.fm-searching .fm-add-slot {
+  display: none;
+}
+
+.fm-null-delimiter {
+  padding-inline: 0.04em;
+  background: #b8c1d0;
+}
+.fm-field [data-bracket],
+.fm-field [data-reference],
+.fm-field [data-checkbox] {
+  cursor: pointer;
+}
+.fm-double-line {
+  border-bottom: max(3px, 0.11em) double currentColor;
+}
+.fm-enclose {
+  padding: 0.09em 0.14em;
+}
+.fm-boxed,
+.fm-enclosesquare,
+.fm-textcircled,
+.fm-enclosecircle {
+  border: max(1px, 0.045em) solid currentColor;
+}
+.fm-textcircled,
+.fm-enclosecircle {
+  border-radius: 50%;
+  padding: 0.13em 0.22em;
+}
+.fm-cancel,
+.fm-bcancel,
+.fm-xcancel,
+.fm-not,
+.fm-vertoverlay {
+  --fm-slash: linear-gradient(
+    to bottom right,
+    transparent 48.2%,
+    currentColor 49%,
+    currentColor 51%,
+    transparent 51.8%
+  );
+  --fm-backslash: linear-gradient(
+    to top right,
+    transparent 48.2%,
+    currentColor 49%,
+    currentColor 51%,
+    transparent 51.8%
+  );
+  background-image: var(--fm-slash);
+  padding: 0.03em 0.06em;
+}
+.fm-bcancel {
+  background-image: var(--fm-backslash);
+}
+.fm-xcancel {
+  background-image: var(--fm-slash), var(--fm-backslash);
+}
+.fm-vertoverlay {
+  background-image: linear-gradient(
+    to right,
+    transparent 48%,
+    currentColor 48%,
+    currentColor 52%,
+    transparent 52%
+  );
+}
+.fm-annuity,
+.fm-dividend {
+  border-top: 0.05em solid currentColor;
+  padding-inline: 0.12em;
+}
+.fm-annuity {
+  border-right: 0.05em solid currentColor;
+}
+.fm-division-work > :first-child {
+  border-bottom: 0.05em solid currentColor;
+}
+.fm-enclosediamond,
+.fm-enclosetriangle {
+  padding: 0.28em 0.44em;
+  position: relative;
+}
+.fm-enclosediamond::before,
+.fm-enclosetriangle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: currentColor;
+  clip-path: polygon(
+    evenodd,
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%,
+    50% 0,
+    50% 3%,
+    3% 50%,
+    50% 97%,
+    97% 50%,
+    50% 3%
+  );
+}
+.fm-enclosetriangle {
+  padding: 0.55em 0.6em 0.08em;
+}
+.fm-enclosetriangle::before {
+  clip-path: polygon(evenodd, 50% 0, 100% 100%, 0 100%, 50% 0, 50% 5%, 4% 97%, 96% 97%, 50% 5%);
+}
+.fm-labeled-matrix > mtr:first-child > mtd {
+  border-bottom: 0.05em solid currentColor;
+}
+.fm-labeled-matrix .fm-matrix-brace {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 80' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='black' stroke-width='2' d='M15 2 Q9 2 9 12 V32 Q9 40 2 40 Q9 40 9 48 V68 Q9 78 15 78'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+.fm-raw,
+.fm-tag {
+  font-family: ui-monospace, monospace;
+  font-size: 0.78em;
+  background: #f0f4fa;
+  padding: 0.16em;
+}
+.fm-icon math:has(.fm-overbrace, .fm-arrow, mmultiscripts, .fm-labeled-matrix) {
+  font-size: 14px;
+}
+.fm-drawing {
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.fm-input .fm-dialog {
+  box-sizing: border-box;
+  width: min(528px, 95vw);
+  padding: 22px;
+  border: 1px solid var(--fm-border);
+  border-radius: 14px;
+  color: inherit;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  box-shadow: 0 12px 48px #11234425;
+}
+.fm-dialog::backdrop {
+  background: #17223c52;
+}
+.fm-dialog h3 {
+  margin: 0 0 12px;
+}
+.fm-dialog canvas {
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  border: 1px solid var(--fm-border);
+}
+.fm-dialog textarea,
+.fm-dialog input,
+.fm-dialog select,
+.fm-dialog button {
+  font: inherit;
+  color: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--fm-border);
+  border-radius: 6px;
+  background: white;
+  margin: 4px 4px 6px 0;
+}
+.fm-dialog textarea {
+  width: 100%;
+  min-height: 76px;
+  font:
+    15px/1.5 ui-monospace,
+    monospace;
+}
+.fm-dialog .fm-error {
+  color: #ac311c;
+}
+.fm-dialog .fm-preview {
+  font-size: 26px;
+  overflow: auto;
+}
+.fm-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fm-dialog-actions button:last-child {
+  color: white;
+  background: var(--fm-accent);
+}
+.fm-tally {
+  --fm-bars: repeating-linear-gradient(
+    to right,
+    transparent 0 0.145em,
+    currentColor 0.145em 0.205em,
+    transparent 0.205em 0.23em
+  );
+  background-image: var(--fm-bars);
+  margin-inline: 0.05em;
+}
+.fm-five {
+  background-image:
+    linear-gradient(26deg, transparent 46%, currentColor 47% 53%, transparent 54%), var(--fm-bars);
+}

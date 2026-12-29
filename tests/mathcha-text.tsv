@@ -1,0 +1,65 @@
+inline-math	field	Inline math style
+math-container	field	Display math style
+diagram drawing	field	Inline drawing tools
+inline-diagram inline-drawing	field	Inline drawing tools
+table	absent	Document table
+figure-layout	absent	Figure layout
+latex-table	absent	Document table
+align	field	Aligned equations
+gather	field	Gathered equations
+image-container	absent	Document image
+inline-image	absent	Inline image
+multiline	field	Gathered rows
+checkbox	field	Toggle a checkbox
+page-break	absent	Pagination
+horizontal-line	absent	Document divider
+table-of-content	absent	Contents
+text-mode-group	field	Plain text
+exercise	absent	Exercise
+algorithm pseudocode	absent	Algorithm
+callout	absent	Callout
+proof	absent	Proof
+toggle collapsible	absent	Collapsible content
+scientific-front-matter	absent	Front matter
+text-mode-group-inline	field	Plain text
+z-schema	absent	Z notation
+z-axiom	absent	Z notation
+z-basic	absent	Z notation
+underline-section	absent	Section
+code-section	absent	Code block
+video-container	absent	Video
+super-script	field	Superscript
+sub-script	field	Subscript
+footnote	field	Inline note
+ref cross-ref	field	Local reference
+image-caption-ref	absent	Image caption
+table-caption-ref	absent	Table caption
+diagram-caption-ref	absent	Diagram caption
+section-ref	absent	Section reference
+anchor-tag	field	Local anchor
+anchor-tag-ref	field	Local reference
+table-of-content-item	absent	Contents
+theorem-ref	absent	Theorem reference
+algorithm-ref	absent	Algorithm reference
+from-latex	field	Formula import
+theorem-options	absent	Theorem settings
+special-char	absent	Document character picker
+tag-select math-tag-ref	field	Local reference
+define-shortcuts	absent	Shortcut settings
+inline-boxed	field	Boxed expression
+boxed-container	field	Boxed expression
+qed	field	End of proof symbol
+$	field	Dollar sign
+backslash \	field	Backslash
+mathcha	absent	Mathcha logo
+LaTeX	field	LaTeX wordmark in plain type
+plot	absent	Function or data plot
+xymatrix	absent	Commutative diagram
+cas-dialog	field	Local polynomial operations
+cite	absent	Citation
+bibliography	absent	Bibliography
+ce	field	Simple chemical formulas
+ce-display	field	Simple display chemical formulas
+qty SI	field	Quantity and unit
+unit si	field	Unit
+theorem	absent	Theorem, Lemma, Corollary, Proposition, Definition

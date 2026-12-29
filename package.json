@@ -1,0 +1,51 @@
+{
+  "name": "forma-input",
+  "version": "0.2.4",
+  "description": "Embeddable formula editor with native MathML layout and LaTeX import and export",
+  "keywords": ["math", "formula-editor", "mathml", "latex", "typescript"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ideless/forma.git"
+  },
+  "bugs": "https://github.com/ideless/forma/issues",
+  "homepage": "https://ideless.github.io/forma/",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./src/style.css.d.ts",
+      "default": "./src/style.css"
+    }
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "src/style.css",
+    "src/style.css.d.ts",
+    "src/fonts/*.otf",
+    "src/fonts/*.txt"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "dev": "vite --host 127.0.0.1",
+    "demo:build": "node scripts/build-demo.mjs",
+    "test": "npm run build && node --test tests/*.test.js",
+    "test:package": "node tests/package.mjs",
+    "test:browser": "npm run demo:build && npm run check:build && playwright test tests/playground.spec.js",
+    "compare:latex": "node tests/compare-latex.mjs",
+    "check:build": "node scripts/build-demo.mjs --test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "typescript": "6.0.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "rollup": "4.68.5"
+  }
+}
