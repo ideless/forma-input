@@ -80,11 +80,6 @@ header .wrap {
   letter-spacing: -0.9px;
   gap: 9px;
 }
-.logo svg {
-  height: 34px;
-  width: 34px;
-  color: #385ce6;
-}
 .sub {
   color: #69748b;
   border-left: 1px solid #d7dce6;

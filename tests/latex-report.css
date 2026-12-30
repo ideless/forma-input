@@ -31,7 +31,7 @@ header .wrap { height: 68px; }
   font-weight: 680;
   letter-spacing: -.9px;
 }
-.brand svg { width: 32px; color: var(--accent); }
+.brand img { width: 32px; }
 h1 {
   margin: 0 0 0 20px;
   padding-left: 20px;
@@ -282,7 +282,7 @@ footer { border-top: 1px solid var(--border); padding-top: 16px; }
   header .wrap { height: 56px; }
   h1 { font-size: 14px; padding-left: 12px; margin-left: 12px; }
   .brand { font-size: 20px; }
-  .brand svg { width: 28px; }
+  .brand img { width: 28px; }
   #help span { display: none; }
   output { grid-template-columns: 1fr 1fr 1fr 1.15fr; margin: 16px 0; font-size: clamp(10px, 2.85vw, 12px); }
   output > span:first-child { grid-column: 1/-1; padding: 0 0 10px; font-size: 14px; }

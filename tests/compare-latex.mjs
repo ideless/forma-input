@@ -248,20 +248,19 @@ function show(tileSize, samples) {
   new ResizeObserver(measure).observe(list);
 }
 
+const icon = 'data:image/svg+xml,' + encodeURIComponent(read('forma.svg'));
 const legend = `<div class="legend">
   <span>Matched</span><span class="forma">Forma only</span><span class="tex">LuaLaTeX only</span>
 </div>`;
 const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forma · LaTeX comparison</title>
+<link rel="icon" type="image/svg+xml" href="${icon}">
 <style>${css}
 ${read('tests/latex-report.css')}</style>
 <header><div class="wrap">
   <div class="brand">
-    <svg viewBox="0 0 36 36" aria-hidden="true">
-      <rect width="36" height="36" rx="10" fill="currentColor"/>
-      <path d="M9 27q5 5 8-8l1-4q3-12 9-6M12 17h12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
-    </svg>Forma
+    <img src="${icon}" alt="">Forma
   </div>
   <h1>LaTeX comparison</h1>
   <button id="help" aria-label="Scoring guide">
