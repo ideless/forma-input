@@ -4,7 +4,7 @@ Install the project dependencies with `npm ci` and Chromium with `npx playwright
 
 Run `npm run compare:latex` from the repository root to generate `playwright-report/latex.html`.
 
-Open the offline report in Chrome to compare each [sample formula](../tests/latex-formulas.txt) in display and inline styles. Forma and 10pt LuaLaTeX use the same bundled New Computer Modern math and text fonts. Click an overlay to enlarge it. Black marks ink matched within 1 px, blue marks excess Forma ink and orange marks excess LuaLaTeX ink.
+Open the offline report in Chrome to compare each [sample formula](../tests/latex-formulas.txt) in display and inline styles. Forma and 10pt LuaLaTeX use the same bundled New Computer Modern Math Book and New Computer Modern 10 Book fonts. Click an overlay to enlarge it. Black marks ink matched within 1 px, blue marks excess Forma ink and orange marks excess LuaLaTeX ink.
 
 **Max local ink difference** scores each formula by its worst qualifying tile. Forma and LuaLaTeX share a left origin and baseline at 80 pixels per em. After a 1 px blur, every pixel with nonzero coverage in either image centers an 80 × 80 px square in both images. These squares overlap. Adding transparent padding to both images leaves the score unchanged. Pixels beyond any edge count as transparent.
 

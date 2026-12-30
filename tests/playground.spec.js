@@ -170,8 +170,8 @@ test('the painted radical follows the TeX baseline in both styles', async ({ pag
       .locator('mspace')
       .first()
       .evaluate((el) => el.getBoundingClientRect().top);
-    const depth = inline ? 0.2395 : 0.1905;
-    // The small sign spans one em. TeX reserves another 0.04em above the ink.
+    const depth = inline ? 0.2355 : 0.1865;
+    // The small sign spans one em. TeX reserves another 0.048em above the ink.
     expect(Math.abs(baseline - top - 80 * (1 - depth))).toBeLessThan(2);
     expect(Math.abs(bottom - baseline - 80 * depth)).toBeLessThan(2);
   }

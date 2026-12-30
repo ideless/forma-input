@@ -17,12 +17,12 @@ const samples = [true, false].flatMap((display) => cases.map((c) => ({ ...c, dis
 const cwd = mkdtempSync(join(tmpdir(), 'forma-tex-'));
 try {
   const preamble = String.raw`\usepackage[mathbf=sym]{unicode-math}
-\setmainfont[IgnoreFontspecFile]{FormaText.otf}
-\setmathfont{NewCMMath-Regular.otf}
+\setmainfont[IgnoreFontspecFile]{NewCM10-Book.otf}
+\setmathfont{NewCMMath-Book.otf}
 % Use the embedded bold italic alphabet. The legacy mapstochar slot
 % in mathtools is a digit in Unicode fonts, so draw the vertical bar.
 \renewcommand{\boldsymbol}[1]{\symbfit{#1}}
-\renewcommand{\mapstochar}{\mathrel{\mkern1mu\vrule height.51em depth.01em width.04em\mkern-1mu}}`;
+\renewcommand{\mapstochar}{\mathrel{\mkern1mu\vrule height.51em depth.01em width.048em\mkern-1mu}}`;
   // Give each TeX box a page of its own with 2pt for overhanging ink.
   const doc = String.raw`\documentclass{article}
 \usepackage{mathtools,extarrows}
@@ -40,7 +40,7 @@ ${preamble}
   );
   writeFileSync(join(cwd, 'formulas.tex'), doc + lines.join('\n') + '\n\\end{document}');
   const run = (command, args) => execFileSync(command, args, { cwd, encoding: 'utf8' });
-  for (const font of ['FormaText.otf', 'NewCMMath-Regular.otf'])
+  for (const font of ['NewCM10-Book.otf', 'NewCMMath-Book.otf'])
     copyFileSync('src/fonts/' + font, join(cwd, font));
   const log = run('lualatex', [
     '-no-shell-escape',
@@ -216,7 +216,7 @@ code{font:13px/1.4 monospace;color:#425675;overflow-wrap:anywhere;white-space:pr
 <header><div><select aria-label="Math style" id="style"><option>Display</option><option>Inline</option></select>
 <select aria-label="Formula group" id="group"><option>All groups</option></select>
 <label><input type="checkbox" id="sort"> Largest local differences first</label></div>
-<span>Forma<small>New Computer Modern · live MathML</small>
+<span>Forma<small>New Computer Modern Book · live MathML</small>
 <small>${TILE_SIZE} × ${TILE_SIZE} px tiles centered on ink · ≥ ${MIN_INK} px combined ink</small></span>
 <span>LuaLaTeX<small>Hover for width, ascent and depth</small><small>1 px blur · 1 px spatial tolerance</small></span>
 <span>Overlay · click to enlarge<small><b class="blue">Forma</b> · <b class="orange">LuaLaTeX</b> · black matches within 1 px</small>

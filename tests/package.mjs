@@ -31,10 +31,10 @@ try {
   const { output } = await build({
     root,
     configFile: false,
-    build: { write: false, rollupOptions: { input } },
+    build: { write: false, assetsInlineLimit: 0, rollupOptions: { input } },
   });
   assert.ok(output.some((file) => file.fileName.endsWith('.css')), 'Missing stylesheet');
-  assert.equal(output.filter((file) => file.fileName.endsWith('.otf')).length, 4, 'Missing fonts');
+  assert.equal(output.filter((file) => file.fileName.endsWith('.otf')).length, 6, 'Missing fonts');
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

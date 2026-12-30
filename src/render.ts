@@ -127,7 +127,7 @@ const scriptStyle = (style: MathStyle): MathStyle =>
 const defaultLimits = (name: string, style: MathStyle) =>
   style === 'display' && operators.includes(name) && !integrals.includes(name);
 
-// NewCMMath-Regular MATH italic corrections for normal, script and scriptscript
+// NewCMMath-Book MATH italic corrections for normal, script and scriptscript
 // in thousandths of the current em. Missing entries are zero.
 // TeX adds the overhang to an ordinary letter or a power, but tucks
 // subscripts under it using the bottom-right math kern instead.
@@ -151,10 +151,10 @@ function italic(char: string, style: MathStyle) {
 // of the letter's advance in thousandths of an em, before italic correction.
 // prettier-ignore
 const accentOffset: Record<string, number> = {
-  a: 22, b: -16, c: 94, d: 204, e: 67, f: 219, g: 78, h: -75, i: 74, j: 153, k: 12, l: 65, m: 56,
-  n: 35, o: 72, p: 82, q: 68, r: 22, s: 62, t: 44, u: 39, v: 70, w: 91, x: 43, y: 84, z: 102,
-  A: 175, B: 114, C: 114, D: 89, E: 114, F: 154, G: 79, H: 126, I: 127, J: 210, K: 120, L: 20, M: 140,
-  N: 140, O: 114, P: 157, Q: 84, R: 96, S: 118, T: 106, U: 80, V: 126, W: 80, X: 114, Y: 108, Z: 144,
+  a: 22, b: -12, c: 100, d: 182, e: 67, f: 219, g: 78, h: -33, i: 74, j: 153, k: -12, l: 55, m: 17,
+  n: 25, o: 72, p: 92, q: 58, r: 22, s: 62, t: 44, u: 19, v: 52, w: 47, x: 43, y: 59, z: 104,
+  A: 175, B: 114, C: 138, D: 88, E: 136, F: 182, G: 93, H: 126, I: 127, J: 210, K: 120, L: 20, M: 140,
+  N: 140, O: 114, P: 156, Q: 100, R: 84, S: 118, T: 106, U: 80, V: 122, W: 80, X: 114, Y: 108, Z: 144,
 };
 // prettier-ignore
 const subKern: Record<string, number> = {
@@ -294,7 +294,7 @@ function arrowMark(glyph: string) {
   mark.style.marginInline = inset(lines[0][0]) + ' ' + inset(lines[0][1]);
   lines.forEach((ends, i) => {
     const y = lines.length === 1 ? '50%' : 50 + (i ? offset : -offset) + '%';
-    drawing.append(svg('line', { x1: '0', x2: '100%', y1: y, y2: y, 'stroke-width': '0.04em' }));
+    drawing.append(svg('line', { x1: '0', x2: '100%', y1: y, y2: y, 'stroke-width': '0.048em' }));
     ends.forEach((end, right) => {
       if (!end || (end === 'double' && i)) return;
       // Anchor a half-em square at the end of the variable-width line.
@@ -308,7 +308,7 @@ function arrowMark(glyph: string) {
       });
       const path = svg('path', {
         d: arrowEnds[end],
-        'stroke-width': end === 'up' || end === 'down' ? '3.5' : '4',
+        'stroke-width': end === 'up' || end === 'down' ? '4.2' : '4.8',
       });
       if (right) path.setAttribute('transform', 'scale(-1 1)');
       tip.append(path);
@@ -392,7 +392,7 @@ function attachScripts(
   if (integral) {
     // TeX centers stacked limits on the advance including the correction,
     // then offsets them in opposite directions by half that correction.
-    const correction = style === 'display' ? 0.459 : 0.232;
+    const correction = style === 'display' ? 0.45 : 0.18;
     if (limits) {
       el.style.marginInlineEnd = correction + 'em';
       if (sup) sup.style.translate = correction / scale + 'em';

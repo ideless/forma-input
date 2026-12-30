@@ -10,7 +10,14 @@ async function check() {
     log.textContent += 'PASS ' + label + '\n';
   }
   try {
-    for (const font of ['FormaMath', 'FormaText', 'FormaScript', 'FormaScriptScript']) {
+    for (const font of [
+      'FormaMath',
+      'FormaText',
+      'FormaScript',
+      'FormaScriptScript',
+      'FormaMathFallback',
+      'FormaTextFallback',
+    ]) {
       const faces = await document.fonts.load('32px ' + font);
       verify(font + ' loaded', faces.length === 1 && faces[0].status === 'loaded');
     }
@@ -103,7 +110,7 @@ async function check() {
       };
       // TeX leaves about 0.19em below x in display math and 0.24em inline.
       // A descender shifts the same radical down by half its extra depth.
-      const xDepth = display ? 0.19 : 0.24;
+      const xDepth = display ? 0.1865 : 0.2355;
       verify(
         mode + ' radicals center short contents on the surrounding baseline',
         Math.abs(depth('\\sqrt{x}') - xDepth) < 0.02 &&
@@ -125,7 +132,7 @@ async function check() {
       sample.replaceChildren(integral);
       const [contour, stacked] = integral.querySelectorAll('msub, munderover');
       const [symbol, sub] = Array.from(contour.children, (el) => el.getBoundingClientRect());
-      const correction = display ? 0.459 : 0.232;
+      const correction = display ? 0.45 : 0.18;
       const center = (el: Element) => {
         const r = el.getBoundingClientRect();
         return (r.left + r.right) / 2;
@@ -145,7 +152,7 @@ async function check() {
         word.querySelectorAll('mtext').length === 7 &&
           Math.abs(word.getBoundingClientRect().width / size(labels) - 2.086) < 0.005,
       );
-      // Spot-check 10pt New Computer Modern boxes from compare:latex
+      // Spot-check 10pt New Computer Modern Book boxes from compare:latex
       // without requiring a TeX installation in CI.
       const widths: [string, number][] = [
         ['A\\xrightarrow[g]{f}B', 3.09],
@@ -170,7 +177,7 @@ async function check() {
         ['\\left(\\frac{a}{b}\\right)^2', display ? 2.417 : 1.972],
         ['\\left[\\frac{1}{1+x}\\right]_0^1', display ? 3.994 : 2.925],
         ['\\left(\\sum_{k=1}^n a_k\\right)^2', display ? 4.825 : 5.157],
-        ['\\oint_C F\\cdot dr=0', display ? 5.713 : 5.606],
+        ['\\oint_C F\\cdot dr=0', display ? 5.722 : 5.658],
         ['\\begin{aligned}a&=b+c\\\\d&=e-f\\end{aligned}', 4.146],
         ['\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)', 2.311],
       ];

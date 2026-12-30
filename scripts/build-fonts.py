@@ -1,6 +1,7 @@
 """Rebuild browser fonts with TeX Live 2026, Python 3 and fontTools 4.69.1."""
 
 from pathlib import Path
+from shutil import copyfile
 from subprocess import check_output
 
 from fontTools import subset
@@ -19,17 +20,33 @@ def save_face(font, family):
     font.save(fonts / (family + ".otf"))
 
 
-# Chromium rejects the CFF hints in NewCM10-Regular 7.1.1. Removing
-# the hints preserves the glyph outlines and advances.
-source = check_output(["kpsewhich", "NewCM10-Regular.otf"], text=True).strip()
-text = TTFont(source, recalcTimestamp=False)
-text["CFF "].cff.remove_hints()
-save_face(text, "FormaText")
+def save_subset(font, family, codes):
+    options = subset.Options()
+    options.drop_tables += ["GSUB", "GPOS", "GDEF", "MATH", "FFTM", "PfEd"]
+    options.name_IDs = ["*"]
+    subsetter = subset.Subsetter(options)
+    subsetter.populate(unicodes=codes)
+    subsetter.subset(font)
+    save_face(font, family)
+
+
+def source(name):
+    return check_output(["kpsewhich", name], text=True).strip()
+
+
+# Keep the Book faces intact for both MathML and LuaLaTeX. Regular
+# supplies only missing characters, e.g. the ballot box and Armenian.
+for face, family in (("NewCMMath", "FormaMathFallback"), ("NewCM10", "FormaTextFallback")):
+    book = face + "-Book.otf"
+    copyfile(source(book), fonts / book)
+    regular = TTFont(source(face + "-Regular.otf"), recalcTimestamp=False)
+    missing = regular.getBestCmap().keys() - TTFont(fonts / book).getBestCmap().keys()
+    save_subset(regular, family, missing)
 
 # Chromium doesn't select the 'ssty' alternates under OpenType's math
 # script. Give the two optical sizes their own Unicode character maps.
 for level, family in enumerate(("FormaScript", "FormaScriptScript")):
-    font = TTFont(fonts / "NewCMMath-Regular.otf", recalcTimestamp=False)
+    font = TTFont(fonts / "NewCMMath-Book.otf", recalcTimestamp=False)
     layout = font["GSUB"].table
     feature = next(f.Feature for f in layout.FeatureList.FeatureRecord if f.FeatureTag == "ssty")
     (lookup,) = feature.LookupListIndex
@@ -43,11 +60,4 @@ for level, family in enumerate(("FormaScript", "FormaScriptScript")):
 
     # The full math face still supplies constants, assemblies and all
     # characters for which the font has no optical variants.
-    options = subset.Options()
-    options.drop_tables += ["GSUB", "GPOS", "GDEF", "MATH", "FFTM", "PfEd"]
-    options.name_IDs = ["*"]
-    subsetter = subset.Subsetter(options)
-    subsetter.populate(unicodes=font.getBestCmap())
-    subsetter.subset(font)
-
-    save_face(font, family)
+    save_subset(font, family, font.getBestCmap())

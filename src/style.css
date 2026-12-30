@@ -1,11 +1,11 @@
 @font-face {
   font-family: FormaMath;
-  src: url(./fonts/NewCMMath-Regular.otf) format('opentype');
+  src: url(./fonts/NewCMMath-Book.otf) format('opentype');
   font-display: swap;
 }
 @font-face {
   font-family: FormaText;
-  src: url(./fonts/FormaText.otf) format('opentype');
+  src: url(./fonts/NewCM10-Book.otf) format('opentype');
   font-display: swap;
 }
 @font-face {
@@ -16,6 +16,16 @@
 @font-face {
   font-family: FormaScriptScript;
   src: url(./fonts/FormaScriptScript.otf) format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: FormaMathFallback;
+  src: url(./fonts/FormaMathFallback.otf) format('opentype');
+  font-display: swap;
+}
+@font-face {
+  font-family: FormaTextFallback;
+  src: url(./fonts/FormaTextFallback.otf) format('opentype');
   font-display: swap;
 }
 .fm-input {
@@ -42,7 +52,7 @@
 .fm-input math,
 .fm-math,
 .fm-glyph {
-  font-family: FormaMath, math;
+  font-family: FormaMath, FormaMathFallback, math;
   -webkit-font-smoothing: antialiased;
   line-height: normal;
   font-weight: normal;
@@ -50,7 +60,7 @@
 }
 .fm-text,
 mi.fm-function {
-  font-family: FormaText, FormaMath, serif;
+  font-family: FormaText, FormaTextFallback, FormaMath, FormaMathFallback, serif;
 }
 .fm-space {
   width: 0.333em;
@@ -80,7 +90,7 @@ mrow[data-math-style='scriptscript'] {
   --fm-letter-font: FormaScriptScript, FormaMath;
 }
 mrow[data-math-style] :is(mi, mn, mo[stretchy='false']):not(.fm-function, [data-operator]) {
-  font-family: var(--fm-letter-font), math;
+  font-family: var(--fm-letter-font), FormaMathFallback, math;
 }
 /* MathML grants both signs a thin space between consecutive operators.
    TeX inserts just one, and none after an opening fence or relation. */
@@ -119,11 +129,11 @@ mrow[data-math-style='scriptscript'] > mfrac:not([data-math-style]) {
 }
 .fm-overline {
   padding-top: 0.12em;
-  border-top: max(1px, 0.04em) solid currentColor;
+  border-top: max(1px, 0.048em) solid currentColor;
 }
 .fm-underline {
   padding-bottom: 0.12em;
-  border-bottom: max(1px, 0.04em) solid currentColor;
+  border-bottom: max(1px, 0.048em) solid currentColor;
 }
 /* Both labels size the same column. The shaft ends on the baseline of
    the first track, so its center is on the 0.25em math axis. */
@@ -752,7 +762,7 @@ math mrow:has(> .fm-pmatrix > mtr:only-child, > .fm-pmatrix > mtr:nth-child(2):l
    radicand. Subtract the rule and the style's minimum gap from 1em.
    The grid takes its baseline from the math row and grows for tall content. */
 .fm-radicand {
-  --fm-root-gap: 0.092em;
+  --fm-root-gap: 0.1em;
   display: grid;
   align-content: center;
   min-height: calc(1em - var(--fm-root-gap));
@@ -770,7 +780,7 @@ math mrow:has(> .fm-pmatrix > mtr:only-child, > .fm-pmatrix > mtr:nth-child(2):l
   );
 }
 .fm-radicand:has(> [data-math-style='display']) {
-  --fm-root-gap: 0.19em;
+  --fm-root-gap: 0.198em;
 }
 /* Chromium reserves the widest radical even for the short 0.833em glyph. */
 .fm-radical {
