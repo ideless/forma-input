@@ -84,7 +84,9 @@ export function localInkDifference(a, b, width, height, size, minInk = MIN_INK, 
 export async function compareInk(samples, css, script) {
   // Chromium can clip a stretched MathML brace at a 256px paint tile edge.
   // Keep the full width of each benchmark formula in one tile.
-  const browser = await chromium.launch({ args: ['--default-tile-width=2048'] });
+  const browser = await chromium.launch({
+    args: ['--default-tile-width=2048', '--font-render-hinting=none'],
+  });
   try {
     const page = await browser.newPage();
     await page.addStyleTag({ content: css });

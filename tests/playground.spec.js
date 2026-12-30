@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { pathToFileURL } from 'node:url';
 
+// Keep fractional glyph advances when measuring TeX metrics on Linux.
+test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
+
 test('browser regression suite', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));

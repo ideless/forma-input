@@ -94,7 +94,7 @@ async function check() {
         (n) => n.getBoundingClientRect().width / size(n),
       );
       verify(
-        mode + ' optical digit widths follow the New CM script alternates',
+        mode + ' optical digit widths follow the New CM script alternates (' + advances.join(', ') + ')',
         [0.5, 0.569, 0.681].every((width, i) => Math.abs(width - advances[i]) < 0.005),
       );
       const fraction = renderLatex('\\frac{a}{b}+\\tfrac{a}{b}+\\dfrac{a}{b}', display);
