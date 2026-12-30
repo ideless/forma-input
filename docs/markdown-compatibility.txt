@@ -1,4 +1,4 @@
-Forma commands in Markdown math
+Forma Input commands in Markdown math
 ================================
 
 This check covers the original 2707 entries in commands.txt inside a math block.
@@ -12,7 +12,7 @@ autoloading and undefined-command errors enabled. No custom macros were added.
 1089    Accepted by both
 
 The check supplies arguments and surrounding syntax where needed. It counts
-45 Forma shortcuts with hyphens or an internal backslash such as \bra\ket
+45 Forma Input shortcuts with hyphens or an internal backslash such as \bra\ket
 as unavailable because they are not single TeX commands. It tests parsing,
 not glyph appearance or identical meaning. Other versions and extensions
 can change these results.
@@ -92,13 +92,13 @@ Unavailable only in MathJax
 \xrightleftarrows
 \Zeta
 
-Forma shortcuts with working LaTeX examples
+Forma Input shortcuts with working LaTeX examples
 -------------------------------------------
-The names below are in the main list. Forma can export them using other
+The names below are in the main list. Forma Input can export them using other
 syntax that both parsers accept. The second column shows a sample formula
 with placeholders filled in where needed.
 
-Forma name	LaTeX example
+Forma Input name	LaTeX example
 \*	*
 \abs	\left| x\right|
 \align	\begin{aligned}a & b \\ a & b\end{aligned}

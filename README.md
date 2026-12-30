@@ -6,7 +6,7 @@ It's written in TypeScript and has no runtime package dependencies. A structured
 
 ## Try it
 
-Open the [formula playground](https://ideless.github.io/forma/) in Chrome. Select **New formula**, type **\fr** and press Enter. Type **a**, Tab, **b**, Right, **c**. Press Shift+Left to select the last letter. Type **\sq**, press Enter, then type **z**. The result should be a fraction followed by the square root of **zc**.
+Open the [formula playground](https://ideless.github.io/forma-input/) in Chrome. Select **New formula**, type **\fr** and press Enter. Type **a**, Tab, **b**, Right, **c**. Press Shift+Left to select the last letter. Type **\sq**, press Enter, then type **z**. The result should be a fraction followed by the square root of **zc**.
 
 Toggle **Inline math** below the editor to switch the formula and examples between display and inline styles. The playground keeps the same font sizes and LaTeX in both modes.
 
@@ -17,7 +17,7 @@ The playground is temporary. Copy the LaTeX before refreshing or closing. Undo c
 Install directly from GitHub in your application directory.
 
 ~~~sh
-npm install github:ideless/forma
+npm install github:ideless/forma-input
 ~~~
 
 Append `#` and a commit SHA or tag to pin a revision. Git installs use npm's `prepare` script to compile TypeScript. If your project disables install scripts, run `npm ci` and `npm pack` in a trusted checkout, then install the resulting `.tgz` in your application.
@@ -69,7 +69,7 @@ The package also exports **Formula**, **commands**, **search**, **parseLatex** a
 | Escape | Cancel search or a deletion preview, or leave a structure. |
 | Ctrl or Cmd with Z or Shift+Z | Undo or redo. |
 
-See the [editing guide](https://github.com/ideless/forma/blob/main/docs/editing.md) for selections, matrices, drawings and keyboard shortcuts. The [command catalogue](https://github.com/ideless/forma/blob/main/docs/commands.txt) lists all 2,718 names. The [Markdown compatibility notes](https://github.com/ideless/forma/blob/main/docs/markdown-compatibility.txt) cover KaTeX and MathJax support.
+See the [editing guide](https://github.com/ideless/forma-input/blob/main/docs/editing.md) for selections, matrices, drawings and keyboard shortcuts. The [command catalogue](https://github.com/ideless/forma-input/blob/main/docs/commands.txt) lists all 2,718 names. The [Markdown compatibility notes](https://github.com/ideless/forma-input/blob/main/docs/markdown-compatibility.txt) cover KaTeX and MathJax support.
 
 ## Development
 
@@ -84,17 +84,17 @@ Run **npm ci** in this directory with Node.js 24, then choose a script. For brow
 | npm run demo:build | Generate the offline playground.html and an identical demo-dist/index.html for GitHub Pages |
 | npm run check:build | Generate browser-check.html. Open it in Chrome to read the in-page assertions. |
 | npm run test:browser | Run the in-page checks and Playwright interaction and layout tests in Chromium |
-| npm run compare:latex | Generate the [LuaLaTeX comparison](https://github.com/ideless/forma/blob/main/docs/latex-comparison.md) locally at `playwright-report/latex.html` using Chromium, TeX Live and Poppler |
+| npm run compare:latex | Generate the [LuaLaTeX comparison](https://github.com/ideless/forma-input/blob/main/docs/latex-comparison.md) locally at `playwright-report/latex.html` using Chromium, TeX Live and Poppler |
 | npm pack | Create the installable local archive |
 
 ### GitHub Pages
 
-In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The [workflow](https://github.com/ideless/forma/blob/main/.github/workflows/pages.yml) runs the Node, package and browser tests on pull requests and pushes to `main`. Successful runs on `main` deploy only the formula playground. To redeploy, run **Test and deploy demo** manually on `main` from the Actions tab.
+In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The [workflow](https://github.com/ideless/forma-input/blob/main/.github/workflows/pages.yml) runs the Node, package and browser tests on pull requests and pushes to `main`. Successful runs on `main` deploy only the formula playground. To redeploy, run **Test and deploy demo** manually on `main` from the Actions tab.
 
 ## Scope
 
-Forma covers a subset of TeX math. Some commands, including the larger integral variants, need additional TeX packages or definitions in the receiving application. Unknown control words are kept as literal tokens, unsupported environments can fail to parse, and formatting may normalize on export. It does not expand arbitrary macros or run TeX. The editor currently redraws the expression after structural edits and retains up to 150 undo snapshots. Very large expressions, touch selection, IME composition and screen reader behavior need more testing. Desktop Chrome is the verified browser. See [the comparison notes](https://github.com/ideless/forma/blob/main/docs/editor-comparison.md) for the tested Mathcha interactions and remaining gaps.
+Forma Input covers a subset of TeX math. Some commands, including the larger integral variants, need additional TeX packages or definitions in the receiving application. Unknown control words are kept as literal tokens, unsupported environments can fail to parse, and formatting may normalize on export. It does not expand arbitrary macros or run TeX. The editor currently redraws the expression after structural edits and retains up to 150 undo snapshots. Very large expressions, touch selection, IME composition and screen reader behavior need more testing. Desktop Chrome is the verified browser. See [the comparison notes](https://github.com/ideless/forma-input/blob/main/docs/editor-comparison.md) for the tested Mathcha interactions and remaining gaps.
 
 ## Fonts
 
-Forma and the LuaLaTeX benchmark use New Computer Modern Math Book and New Computer Modern 10 Book. Two subsets expose the math font’s optical script sizes to browsers. Two small Regular subsets cover characters missing from Book. The font files are checked in. To rebuild them with TeX Live 2026 and fontTools 4.69.1, run `python3 scripts/build-fonts.py`. See [font credits](https://github.com/ideless/forma/blob/main/src/fonts/README-New-Computer-Modern.txt) and the [GUST Font License](https://github.com/ideless/forma/blob/main/src/fonts/GUST-FONT-LICENSE.txt).
+Forma Input and the LuaLaTeX benchmark use New Computer Modern Math Book and New Computer Modern 10 Book. Two subsets expose the math font’s optical script sizes to browsers. Two small Regular subsets cover characters missing from Book. The font files are checked in. To rebuild them with TeX Live 2026 and fontTools 4.69.1, run `python3 scripts/build-fonts.py`. See [font credits](https://github.com/ideless/forma-input/blob/main/src/fonts/README-New-Computer-Modern.txt) and the [GUST Font License](https://github.com/ideless/forma-input/blob/main/src/fonts/GUST-FONT-LICENSE.txt).

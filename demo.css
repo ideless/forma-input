@@ -80,12 +80,6 @@ header .wrap {
   letter-spacing: -0.9px;
   gap: 9px;
 }
-.sub {
-  color: #69748b;
-  border-left: 1px solid #d7dce6;
-  margin-left: 19px;
-  padding-left: 19px;
-}
 #keys {
   margin-left: auto;
   color: #434f67;
@@ -359,9 +353,6 @@ dd {
   }
   header .wrap {
     height: 60px;
-  }
-  .sub {
-    display: none;
   }
   #keys {
     padding-right: 0;

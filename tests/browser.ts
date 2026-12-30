@@ -1085,10 +1085,10 @@ async function check() {
       checks.length > 2600,
     );
     log.textContent += 'Browser checks passed';
-    document.title = 'Passed ' + String(log.textContent.split('PASS ').length - 1) + ' · Forma';
+    document.title = 'Passed ' + String(log.textContent.split('PASS ').length - 1) + ' · Forma Input';
   } catch (e) {
     log.textContent += 'FAIL ' + String(e);
-    document.title = 'Failed · Forma · ' + String(e);
+    document.title = 'Failed · Forma Input · ' + String(e);
   }
 }
 check();

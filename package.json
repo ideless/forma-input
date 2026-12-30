@@ -5,10 +5,10 @@
   "keywords": ["math", "formula-editor", "mathml", "latex", "typescript"],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideless/forma.git"
+    "url": "git+https://github.com/ideless/forma-input.git"
   },
-  "bugs": "https://github.com/ideless/forma/issues",
-  "homepage": "https://ideless.github.io/forma/",
+  "bugs": "https://github.com/ideless/forma-input/issues",
+  "homepage": "https://ideless.github.io/forma-input/",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {

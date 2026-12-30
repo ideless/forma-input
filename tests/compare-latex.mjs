@@ -191,7 +191,7 @@ function show(tileSize, samples) {
         zoom.showModal();
       };
       for (const [name, content] of [
-        ['Forma', math],
+        ['Forma Input', math],
         ['LuaLaTeX', reference],
         ['Overlay', button],
       ]) {
@@ -224,7 +224,7 @@ function show(tileSize, samples) {
       const ascent = (baseline - bounds.top) / em;
       const depth = (bounds.bottom - baseline) / em;
       row.title =
-        'Width / ascent / depth\nForma   ' +
+        'Width / ascent / depth\nForma Input   ' +
         dimensions({ width, ascent, depth }) +
         '\nLuaLaTeX   ' +
         dimensions(row.dataset) +
@@ -250,17 +250,17 @@ function show(tileSize, samples) {
 
 const icon = 'data:image/svg+xml,' + encodeURIComponent(read('forma.svg'));
 const legend = `<div class="legend">
-  <span>Matched</span><span class="forma">Forma only</span><span class="tex">LuaLaTeX only</span>
+  <span>Matched</span><span class="forma">Forma Input only</span><span class="tex">LuaLaTeX only</span>
 </div>`;
 const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forma · LaTeX comparison</title>
+<title>Forma Input · LaTeX comparison</title>
 <link rel="icon" type="image/svg+xml" href="${icon}">
 <style>${css}
 ${read('tests/latex-report.css')}</style>
 <header><div class="wrap">
-  <a class="brand" href="https://ideless.github.io/forma/" aria-label="Forma formula playground">
-    <img src="${icon}" alt="">Forma
+  <a class="brand" href="https://ideless.github.io/forma-input/" aria-label="Forma Input playground">
+    <img src="${icon}" alt="">Forma Input
   </a>
   <h1>LaTeX comparison</h1>
   <button id="help" aria-label="Scoring guide">
@@ -293,7 +293,7 @@ ${read('tests/latex-report.css')}</style>
       </form>
       <div class="columns">
         <div class="source"><span>#</span>LaTeX source</div>
-        <div class="views"><div>Forma</div><div>LuaLaTeX</div><div>Overlay
+        <div class="views"><div>Forma Input</div><div>LuaLaTeX</div><div>Overlay
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5M8 5.5v5M5.5 8h5"/></svg>
         </div></div>
         <div>Max local</div><div>Whole</div>
@@ -304,7 +304,7 @@ ${read('tests/latex-report.css')}</style>
 </div>
 <dialog id="guide" aria-labelledby="guide-title">
   <button aria-label="Close">×</button><h2 id="guide-title">Scoring guide</h2>
-  <p>Forma uses live MathML. LuaLaTeX supplies the reference image. Both use New Computer Modern Book at 80 pixels per em, aligned on the left edge and baseline.</p>
+  <p>Forma Input uses live MathML. LuaLaTeX supplies the reference image. Both use New Computer Modern Book at 80 pixels per em, aligned on the left edge and baseline.</p>
   <p><b>Lower is better.</b> Scores measure unmatched ink after a 1 px blur and 1 px spatial tolerance. <b>Whole</b> counts unmatched ink across the entire formula.</p>
   <p><b>Max local</b> is the largest difference in any ${TILE_SIZE} × ${TILE_SIZE} px square centered on ink. Squares need at least ${MIN_INK} px of combined ink to count.</p>
   <p><b>Local p95</b> is the nearest-rank 95th percentile of these maxima. The summary covers the visible formulas. Local statistics exclude formulas without qualifying squares.</p>
