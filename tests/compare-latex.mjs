@@ -25,7 +25,7 @@ try {
 \renewcommand{\mapstochar}{\mathrel{\mkern1mu\vrule height.51em depth.01em width.048em\mkern-1mu}}`;
   // Give each TeX box a page of its own with 2pt for overhanging ink.
   const doc = String.raw`\documentclass{article}
-\usepackage{mathtools,extarrows}
+\usepackage{mathtools,extarrows,braket}
 ${preamble}
 \hoffset=-1in \voffset=-1in
 \begin{document}
@@ -78,24 +78,33 @@ function percent(value) {
   return value === null ? 'n/a' : (100 * value).toFixed(2) + '%';
 }
 
-function summary(samples) {
+function metrics(samples) {
   const scores = samples.map((s) => s.ink).filter((n) => n !== null).sort((a, b) => a - b);
   const mean = (values) => values.reduce((sum, n) => sum + n, 0) / values.length;
-  const local = scores.length
-    ? 'mean ' + percent(mean(scores)) + ' · p95 ' + percent(scores[Math.ceil(scores.length * 0.95) - 1]) +
-      ' · max ' + percent(scores.at(-1))
-    : 'n/a';
-  return 'Local (' + scores.length + '/' + samples.length + ') · ' + local +
-    '\nWhole formula · mean ' + percent(mean(samples.map((s) => s.globalInk)));
+  return {
+    count: scores.length,
+    local: scores.length ? percent(mean(scores)) : 'n/a',
+    p95: percent(scores[Math.ceil(scores.length * 0.95) - 1] ?? null),
+    max: percent(scores.at(-1) ?? null),
+    whole: percent(mean(samples.map((s) => s.globalInk))),
+  };
 }
 
 function show(tileSize, samples) {
   const list = document.querySelector('main');
+  const controls = document.querySelector('form');
   const group = document.querySelector('#group');
-  const style = document.querySelector('#style');
   const sort = document.querySelector('#sort');
-  const zoom = document.querySelector('dialog');
-  zoom.onclick = () => zoom.close();
+  const zoom = document.querySelector('#zoom');
+  const guide = document.querySelector('#guide');
+  document.querySelector('#help').onclick = () => guide.showModal();
+  for (const dialog of [zoom, guide]) {
+    dialog.querySelector('button').onclick = () => dialog.close();
+    dialog.onclick = (event) => {
+      if (event.target === dialog) dialog.close();
+    };
+  }
+  zoom.querySelector('canvas').onclick = () => zoom.close();
   for (const name of new Set(samples.map((s) => s.group))) group.add(new Option(name));
 
   function image(data, baseline, alt) {
@@ -109,25 +118,47 @@ function show(tileSize, samples) {
     return img;
   }
 
+  function difference(text, element = document.createElement('span')) {
+    element.textContent = text;
+    element.classList.toggle('high-difference', parseFloat(text) > 10);
+    return element;
+  }
+
+  function score(value, label) {
+    const cell = difference(percent(value));
+    cell.classList.add('score');
+    cell.dataset.label = label;
+    cell.style.setProperty('--score', percent(value ?? 0));
+    return cell;
+  }
+
   function render() {
     list.replaceChildren();
+    const display = controls.elements.mathStyle.value === 'Display';
     const visible = samples.filter(
-      (s) =>
-        s.display === (style.value === 'Display') &&
-        (group.value === 'All groups' || s.group === group.value),
+      (s) => s.display === display && (!group.value || s.group === group.value),
     );
-    if (sort.checked) visible.sort((a, b) => (b.ink ?? -1) - (a.ink ?? -1));
-    document.querySelector('output').textContent = summary(visible);
+    if (sort.value) visible.sort((a, b) => (b[sort.value] ?? -1) - (a[sort.value] ?? -1));
+    const stats = metrics(visible);
+    for (const field of document.querySelectorAll('output [data-stat]')) {
+      difference(stats[field.dataset.stat], field);
+    }
+    document.querySelector('#total').textContent = visible.length;
+    document.querySelector('#coverage').textContent =
+      stats.count === visible.length ? '' : stats.count + ' with local scores';
     for (const s of visible) {
       const row = document.createElement('article');
-      const label = document.createElement('code');
-      label.textContent = s.number + '  ' + s.tex;
-      const score = document.createElement('small');
-      score.textContent = percent(s.ink) + ' max local · ' + percent(s.globalInk) + ' whole formula';
-      label.append(score);
+      const label = document.createElement('div');
+      label.className = 'source';
+      const number = document.createElement('span');
+      number.textContent = s.number;
+      const code = document.createElement('code');
+      code.textContent = s.tex;
+      label.append(number, code);
+      const views = document.createElement('div');
+      views.className = 'views';
       const math = forma.renderLatex(s.tex, s.display);
-      const reference = document.createElement('span');
-      reference.append(image(s.image, 16 + s.ascent * 80, 'LuaLaTeX rendering of ' + s.tex));
+      const reference = image(s.image, 16 + s.ascent * 80, 'LuaLaTeX rendering of ' + s.tex);
       const overlay = image(s.overlay, s.baseline, 'Enlarge comparison for ' + s.tex);
       const button = document.createElement('button');
       button.append(overlay);
@@ -146,23 +177,41 @@ function show(tileSize, samples) {
           ctx.lineWidth = 2;
           ctx.strokeRect(s.tile.x + 1, s.tile.y + 1, tileSize - 2, tileSize - 2);
         }
-        zoom.querySelector('code').textContent =
-          s.tex + ' · ' + score.textContent +
-          (s.tile ? ' · ' + s.tile.coverage.toFixed(1) + ' px combined ink' : '');
+        zoom.querySelector('code').textContent = s.tex;
+        zoom.querySelector('p').replaceChildren(
+          difference(percent(s.ink)), ' max local · ',
+          difference(percent(s.globalInk)), ' whole formula',
+          s.tile ? ' · ' + s.tile.coverage.toFixed(1) + ' px combined ink' : '',
+        );
+        zoom.querySelector('.tile').hidden = !s.tile;
         zoom.showModal();
       };
-      row.append(label, math, reference, button);
+      for (const [name, content] of [
+        ['Forma', math],
+        ['LuaLaTeX', reference],
+        ['Overlay', button],
+      ]) {
+        const cell = document.createElement('div');
+        cell.dataset.label = name;
+        cell.append(content);
+        views.append(cell);
+      }
+      row.append(label, views, score(s.ink, 'Max local'), score(s.globalInk, 'Whole'));
       row.dataset.width = s.width;
       row.dataset.ascent = s.ascent;
       row.dataset.depth = s.depth;
       list.append(row);
     }
-    measure();
+    document.fonts.ready.then(measure);
   }
+
   function measure() {
     const dimensions = (box) =>
       ['width', 'ascent', 'depth'].map((key) => Number(box[key]).toFixed(3)).join(' / ') + ' em';
+    // Size each triplet together. Only oversized formulas need stacked comparisons.
+    const sizes = [];
     for (const row of list.children) {
+      const views = row.querySelector('.views');
       const math = row.querySelector('math');
       const em = parseFloat(getComputedStyle(math).fontSize);
       const bounds = math.firstElementChild.getBoundingClientRect();
@@ -177,54 +226,96 @@ function show(tileSize, samples) {
         dimensions(row.dataset) +
         '\nWidth difference   ' +
         percent(width / Number(row.dataset.width) - 1);
+      const available = views.clientWidth / 3 - 20;
+      const extent = Math.max(width, Number(row.dataset.width)) + 0.5;
+      const normal = parseFloat(getComputedStyle(views).fontSize);
+      sizes.push({ views, extent, stack: extent * normal > available });
+    }
+    for (const { views, extent, stack } of sizes) {
+      views.classList.toggle('stack', stack);
+      views.style.setProperty('--extent', extent);
     }
   }
-  document.querySelector('header').onchange = render;
+  controls.onchange = () => {
+    render();
+    window.scrollTo(0, 0);
+  };
   render();
-  document.fonts.ready.then(measure);
   new ResizeObserver(measure).observe(list);
 }
 
-const html = `<!doctype html><meta charset="utf-8"><title>Forma and LaTeX</title>
+const legend = `<div class="legend">
+  <span>Matched</span><span class="forma">Forma only</span><span class="tex">LuaLaTeX only</span>
+</div>`;
+const html = `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forma · LaTeX comparison</title>
 <style>${css}
-body{margin:0;color:#172438;font:14px system-ui;display:grid;min-width:1100px;
-  grid-template-columns:270px repeat(3,1fr);column-gap:16px}
-main,article,header{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
-header{position:sticky;top:0;background:#eff4fb;z-index:1;font-weight:600}
-header span{font-size:16px}
-small,output{display:block;font:13px/1.5 system-ui;color:#425675;margin-top:4px}
-output{white-space:pre-line}
-select{padding:5px;margin-right:8px;background:white;border:1px solid #bccadf;border-radius:5px}
-article,header{align-items:baseline;padding:12px 24px;border-bottom:1px solid #dee4ef}
-article{font-size:clamp(16px,calc((100vw - 390px) / 47),30px);color:black}
-article:hover{background:#f7faff}
-article>*{justify-self:start}
-article>math{width:max-content}
-article img{margin-left:-0.2em}
-article code{align-self:center}
-button{border:0;padding:0;background:none;font:inherit;cursor:zoom-in}
-button:focus-visible img{outline:2px solid #2465bf}
-label{display:block;margin-top:8px;font-size:13px}
-dialog{max-width:92vw;padding:24px;border:0;border-radius:8px;cursor:zoom-out}
-dialog canvas{display:block;max-width:100%;margin:16px auto}
-dialog::backdrop{background:#10203077}
-.blue{color:#0056cb}
-.orange{color:#bf4800}
-.purple{color:#8c24bd}
-code{font:13px/1.4 monospace;color:#425675;overflow-wrap:anywhere;white-space:pre-wrap}
-</style>
-<header><div><select aria-label="Math style" id="style"><option>Display</option><option>Inline</option></select>
-<select aria-label="Formula group" id="group"><option>All groups</option></select>
-<label><input type="checkbox" id="sort"> Largest local differences first</label></div>
-<span>Forma<small>New Computer Modern Book · live MathML</small>
-<small>${TILE_SIZE} × ${TILE_SIZE} px tiles centered on ink · ≥ ${MIN_INK} px combined ink</small></span>
-<span>LuaLaTeX<small>Hover for width, ascent and depth</small><small>1 px blur · 1 px spatial tolerance</small></span>
-<span>Overlay · click to enlarge<small><b class="blue">Forma</b> · <b class="orange">LuaLaTeX</b> · black matches within 1 px</small>
-<output title="Local scores use the worst qualifying tile per formula. The 95th percentile uses nearest rank. Whole-formula scores include all ink."></output></span></header>
-<dialog><code></code><canvas aria-label="Enlarged overlay"></canvas><small><b class="purple">Worst tile (${TILE_SIZE} × ${TILE_SIZE} px)</b> · <b class="blue">Forma</b> · <b class="orange">LuaLaTeX</b> · black matches within 1 px · click or press Esc to close</small></dialog>
-<main></main><script>${output[0].code.replaceAll('</script', '<\\/script')}</script>
+${read('tests/latex-report.css')}</style>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="currentColor"/>
+      <path d="M9 27q5 5 8-8l1-4q3-12 9-6M12 17h12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </svg>Forma
+  </div>
+  <h1>LaTeX comparison</h1>
+  <button id="help" aria-label="Scoring guide">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg>
+    <span>Scoring guide</span>
+  </button>
+</div></header>
+<div class="wrap">
+  <output aria-label="Summary for visible formulas">
+    <span>Formulas<strong id="total"></strong><small id="coverage"></small></span>
+    <span>Mean local<strong data-stat="local"></strong></span>
+    <span>Local p95<strong data-stat="p95"></strong></span>
+    <span>Max local<strong data-stat="max"></strong></span>
+    <span>Mean whole<span class="detail"> formula</span><strong data-stat="whole"></strong></span>
+  </output>
+  <section aria-label="Formula comparisons">
+    <div class="sticky">
+      <form>
+        <div class="switch" role="radiogroup" aria-label="Math style">
+          <label><input type="radio" name="mathStyle" value="Display" checked><span>Display</span></label>
+          <label><input type="radio" name="mathStyle" value="Inline"><span>Inline</span></label>
+        </div>
+        <select aria-label="Formula group" id="group"><option value="">All groups</option></select>
+        <select aria-label="Sort by" id="sort">
+          <option value="">Formula order</option>
+          <option value="ink">Max local ↓</option>
+          <option value="globalInk">Whole formula ↓</option>
+        </select>
+        ${legend}
+      </form>
+      <div class="columns">
+        <div class="source"><span>#</span>LaTeX source</div>
+        <div class="views"><div>Forma</div><div>LuaLaTeX</div><div>Overlay
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/><path d="m12 12 5 5M8 5.5v5M5.5 8h5"/></svg>
+        </div></div>
+        <div>Max local</div><div>Whole</div>
+      </div>
+    </div>
+    <main></main>
+  </section>
+</div>
+<dialog id="guide" aria-labelledby="guide-title">
+  <button aria-label="Close">×</button><h2 id="guide-title">Scoring guide</h2>
+  <p>Forma uses live MathML. LuaLaTeX supplies the reference image. Both use New Computer Modern Book at 80 pixels per em, aligned on the left edge and baseline.</p>
+  <p><b>Lower is better.</b> Scores measure unmatched ink after a 1 px blur and 1 px spatial tolerance. <b>Whole</b> counts unmatched ink across the entire formula.</p>
+  <p><b>Max local</b> is the largest difference in any ${TILE_SIZE} × ${TILE_SIZE} px square centered on ink. Squares need at least ${MIN_INK} px of combined ink to count.</p>
+  <p><b>Local p95</b> is the nearest-rank 95th percentile of these maxima. The summary covers the visible formulas. Local statistics exclude formulas without qualifying squares.</p>
+  <p>Hover over a row for dimensions in em. Select an overlay to inspect the worst square.</p>
+  ${legend}
+</dialog>
+<dialog id="zoom" aria-label="Overlay detail">
+  <button aria-label="Close">×</button><code></code><p></p>
+  <canvas aria-label="Enlarged overlay"></canvas>
+  <footer>${legend}<span class="tile">Worst tile · ${TILE_SIZE} × ${TILE_SIZE} px</span></footer>
+</dialog>
+<script>${output[0].code.replaceAll('</script', '<\\/script')}</script>
 <script>${percent}
-${summary}
+${metrics}
 (${show})(${TILE_SIZE}, ${JSON.stringify(samples).replaceAll('<', '\\u003c')})</script>
 <!-- ${read('src/fonts/README-New-Computer-Modern.txt')}
 ${read('src/fonts/GUST-FONT-LICENSE.txt')}-->`;
@@ -232,4 +323,8 @@ mkdirSync('playwright-report', { recursive: true });
 const report = 'playwright-report/latex.html';
 writeFileSync(report, html);
 console.log(samples.length + ' comparisons with 1 px spatial tolerance in ' + report);
-console.log(summary(samples));
+const stats = metrics(samples);
+console.log(
+  'Local (' + stats.count + '/' + samples.length + ') · mean ' + stats.local +
+  ' · p95 ' + stats.p95 + ' · max ' + stats.max + '\nWhole formula · mean ' + stats.whole,
+);

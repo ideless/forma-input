@@ -67,7 +67,7 @@ The package also exports **Formula**, **commands**, **search**, **parseLatex** a
 | Escape | Cancel search or a deletion preview, or leave a structure. |
 | Ctrl or Cmd with Z or Shift+Z | Undo or redo. |
 
-See the [editing guide](https://github.com/ideless/forma/blob/main/docs/editing.md) for selections, matrices, drawings and keyboard shortcuts. The [command catalogue](https://github.com/ideless/forma/blob/main/docs/commands.txt) lists all 2,707 names. The [Markdown compatibility notes](https://github.com/ideless/forma/blob/main/docs/markdown-compatibility.txt) cover KaTeX and MathJax support.
+See the [editing guide](https://github.com/ideless/forma/blob/main/docs/editing.md) for selections, matrices, drawings and keyboard shortcuts. The [command catalogue](https://github.com/ideless/forma/blob/main/docs/commands.txt) lists all 2,718 names. The [Markdown compatibility notes](https://github.com/ideless/forma/blob/main/docs/markdown-compatibility.txt) cover KaTeX and MathJax support.
 
 ## Development
 

@@ -76,6 +76,17 @@ async function check() {
         mode + ' a simple parenthesis takes a normal power, while a tall fence raises it',
         Math.abs(grouped - plain) < 0.02 * size(powers) && tall < grouped - 0.05 * size(powers),
       );
+      const primes = renderLatex("T''_i+T_i'+\\text{it's}", display);
+      sample.replaceChildren(primes);
+      verify(
+        mode + ' math primes share a script with indices and leave text alone',
+        Array.from(primes.querySelectorAll('msubsup > :last-child'), (s) => s.textContent).join() ===
+          '′′,′' && primes.querySelector('.fm-text')?.textContent === "it's",
+      );
+      verify(
+        mode + ' Greek capitals default to upright and retain explicit italics',
+        renderLatex('\\Delta\\mitDelta\\mathit{\\Delta}', display).textContent === 'Δ𝛥𝛥',
+      );
       const digits = renderLatex('2^{2^2}', display);
       sample.replaceChildren(digits);
       const advances = Array.from(
@@ -92,6 +103,16 @@ async function check() {
         mode + ' fraction styles',
         Array.from(fraction.querySelectorAll('mfrac > :first-child'), size).join() ===
           (display ? '40,28,40' : '28,28,40'),
+      );
+      const binomials = renderLatex('\\binom{n}{k}+\\binom{n-1}{2}', display);
+      sample.replaceChildren(binomials);
+      const [short, tallDigits] = Array.from(
+        binomials.querySelectorAll('.fm-binom > mo:first-child'),
+        (sign) => sign.getBoundingClientRect().height,
+      );
+      verify(
+        mode + ' digits do not enlarge simple binomial delimiters',
+        short > size(binomials) && Math.abs(short - tallDigits) < 1,
       );
       const roots = renderLatex(
         'x+\\sqrt{x}+\\sqrt{y}+\\sqrt[3]{x}+\\sqrt[12]{x}+\\sqrt[123]{x}',
@@ -155,6 +176,20 @@ async function check() {
       // Spot-check 10pt New Computer Modern Book boxes from compare:latex
       // without requiring a TeX installation in CI.
       const widths: [string, number][] = [
+        ['1/2', 1.5],
+        ['[0,1]', 2.007],
+        ['(x^2)', 1.804],
+        ['(a_i)^2', 2.1],
+        ['\\mathcal F_n', 1.104],
+        ['\\sigma_i^2', 1.049],
+        ["f'(x)", 2.271],
+        ["T''", 1.241],
+        ['\\sim x', 1.623],
+        ['\\frac1x\\sin y', display ? 2.891 : 2.773],
+        ['\\bra{a}\\ket{b}', 2.473],
+        ['H_p\\ket{\\psi_0}', 3.218],
+        ['\\ket{\\psi}', 1.33],
+        ['\\bra{\\psi}', 1.33],
         ['A\\xrightarrow[g]{f}B', 3.09],
         ['A\\xRightarrow{f}B\\xLeftarrow{g}C', 5.714],
         ['X\\xleftarrow{a+b+c}Y', 5.01],

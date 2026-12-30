@@ -1,7 +1,8 @@
 Forma commands in Markdown math
 ================================
 
-This check covers all 2707 entries in commands.txt as typed inside a math block.
+This check covers the original 2707 entries in commands.txt inside a math block.
+It predates the 11 italic Greek capital commands such as \mitDelta.
 It uses KaTeX 0.19.1 with no add-ons and MathJax 3.2.2 with its default TeX
 autoloading and undefined-command errors enabled. No custom macros were added.
 

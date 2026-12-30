@@ -1,6 +1,6 @@
 # Comparing Forma with LuaLaTeX
 
-Install the project dependencies with `npm ci` and Chromium with `npx playwright install chromium`. The reference renderer also requires TeX Live with LuaLaTeX, unicode-math, mathtools and extarrows, plus Poppler’s `pdftocairo`.
+Install the project dependencies with `npm ci` and Chromium with `npx playwright install chromium`. The reference renderer also requires TeX Live with LuaLaTeX, unicode-math, mathtools, extarrows and braket, plus Poppler’s `pdftocairo`.
 
 Run `npm run compare:latex` from the repository root to generate `playwright-report/latex.html`.
 

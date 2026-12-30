@@ -1,6 +1,6 @@
 # Editing formulas
 
-The [catalogue](./commands.txt) has 2,707 unique names, including aliases and styled letters. Try **fr** for fractions, **∫** for integrals or **mathbb{R}** for the real numbers. Search also accepts descriptions and tolerates some single-character errors. The [Mathcha command audit](./editor-comparison.md#mathcha-command-audit) records coverage and differences.
+The [catalogue](./commands.txt) has 2,718 unique names, including aliases and styled letters. Try **fr** for fractions, **∫** for integrals or **mathbb{R}** for the real numbers. Search also accepts descriptions and tolerates some single-character errors. The [Mathcha command audit](./editor-comparison.md#mathcha-command-audit) records coverage and differences.
 
 Each field remembers the last 20 distinct commands you used until the field is destroyed. Open search to see the most recent first. As you type, recent matches lead other suggestions of similar relevance. An exact command name still takes priority.
 

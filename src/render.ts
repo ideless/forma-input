@@ -41,9 +41,9 @@ const glyph = (s: string) =>
     : s === '-'
       ? '−'
       : s;
-function bracket(s: string) {
+function bracket(s: string, stretchy = true) {
   return m('mo', [s === '.' ? '' : glyph(s)], {
-    stretchy: 'true',
+    stretchy: String(stretchy),
     symmetric: 'true',
     fence: 'true',
     lspace: '0em',
@@ -59,8 +59,9 @@ const fenceWidths: Record<string, number[]> = {
   '[': [340, 417, 444, 472, 499],
   '{': [540, 583, 624, 667, 707],
 };
-const tallMath =
-  'mtable, msqrt, mroot, msup, msub, msubsup, mover, munder, munderover, [data-operator], [data-bracket]';
+const tallStructures =
+  'mtable, msqrt, mroot, mover, munder, munderover, [data-operator], [data-bracket]';
+const tallMath = 'msup, msub, msubsup, ' + tallStructures;
 function fractionFenceVariant(frac: Element) {
   const [top, bottom] = frac.children;
   const compact = top.getAttribute('data-math-style') === 'script';
@@ -82,13 +83,12 @@ function sizeFences(pair: MathMLElement) {
     right.setAttribute('maxsize', '1.09em');
     return;
   }
-  // A relation bar reaches exactly 1em. Chromium promotes the surrounding
-  // parentheses to a larger variant even for a plain, single-line argument.
+  // Keep ordinary fences at their natural advance around a single line,
+  // including simple powers and indices. Chromium otherwise reserves the
+  // widest variant and stretches to fit even a small script overhang.
   if (
-    left.textContent === '(' &&
-    right.textContent === ')' &&
-    pair.textContent?.includes('∣') &&
-    !pair.querySelector('mfrac, ' + tallMath)
+    (pair.dataset.pair === '(' || pair.dataset.pair === '[') &&
+    !pair.querySelector('mfrac, msubsup, :is(msub, msup) :is(msub, msup), ' + tallStructures)
   ) {
     left.setAttribute('stretchy', 'false');
     right.setAttribute('stretchy', 'false');
@@ -161,6 +161,9 @@ const subKern: Record<string, number> = {
   B: -50, C: -80, D: -80, F: -110, G: -100, H: -20, I: -50, J: -50,
   K: -30, N: -40, O: -60, P: -100, Q: -20, T: -30, U: -60, V: -100,
   W: -100, X: -20, Y: -80, Z: -20,
+  𝒜: -40, ℬ: -60, 𝒞: -100, 𝒟: -150, ℰ: -90, ℱ: -350, 𝒢: -80, ℋ: -160, ℐ: -180,
+  𝒥: -150, 𝒦: -150, ℒ: -100, ℳ: -100, 𝒩: -200, 𝒪: -80, 𝒫: -250, 𝒬: -60, ℛ: -60,
+  𝒮: -60, 𝒯: -300, 𝒰: -100, 𝒱: -250, 𝒲: -220, 𝒳: -140, 𝒴: -140, 𝒵: -40,
 };
 
 // FormaText GPOS kerning between Latin letters, in thousandths of an em.
@@ -198,9 +201,10 @@ const mathSpaces: Record<string, number> = {
   '!': -3,
   negthinspace: -3,
 };
-// Override MathML's thinner defaults. The long implication macros include
+// TeX treats / as an ordinary atom. The long implication macros include
 // an additional thick space on each side of the relation.
 const operatorSpaces: Record<string, number> = {
+  '/': 0,
   ':': 5,
   '\\iff': 10,
   '\\implies': 10,
@@ -367,13 +371,16 @@ function attachScripts(
     !named &&
     (base.localName === 'mi' ||
       base.localName === 'mn' ||
-      // Ordinary parentheses take scripts like the closing character.
-      (base.dataset.pair === '(' && !base.querySelector('mfrac, ' + tallMath)))
+      // A fixed pair takes scripts like its closing character.
+      (base.dataset.pair && base.lastElementChild?.getAttribute('stretchy') === 'false'))
   ) {
     // TeX ignores a character's descender and ascender for script placement.
     // Let the font set the shifts and minimum gap on this normalized base.
     const char = base.textContent!;
-    if (sub && base.localName === 'mi' && !base.hasAttribute('mathvariant')) {
+    // An explicit normal variant also wraps pre-styled Unicode letters.
+    // Only upright ASCII should skip the italic Latin metrics.
+    const upright = base.hasAttribute('mathvariant') && /^[A-Za-z]$/.test(char);
+    if (sub && base.localName === 'mi' && !upright) {
       const kern = subKern[char] ?? 0;
       base.style.removeProperty('padding-inline-end');
       if (kern) base.style.marginInlineEnd = kern / 1000 + 'em';
@@ -554,8 +561,10 @@ function leaf(a: string, style: string, mathStyle: MathStyle) {
     }
     return el;
   }
-  // In math mode unicode-math uses the axis-centered ratio sign for ':'.
+  // Center both marks on the math axis. Keep the literal asterisk distinct
+  // from \ast for copying. Its ink center is 0.535em above the baseline.
   const el = m('mo', [a === ':' ? '∶' : c], { stretchy: 'false' });
+  if (a === '*') el.style.translate = '0 0.285em';
   if (Object.hasOwn(operatorSpaces, a)) {
     const gap = operatorSpaces[a] / 18 + 'em';
     el.setAttribute('lspace', gap);
@@ -588,12 +597,13 @@ export class Layout {
     this.lines.set(path.join(), { path, el, items, base });
     el.setAttribute('data-row', path.join());
     if (!row.length) el.classList.add('fm-empty');
-    const matches = style === 'text' || style === 'rawlatex' ? undefined : matchDelimiters(row);
+    const plain = style === 'text' || style === 'rawlatex';
+    const matches = plain ? undefined : matchDelimiters(row);
     const groups: MathMLElement[] = [];
     let target = el;
     for (let i = 0; i < row.length; i++) {
       const a = row[i];
-      if (typeof a === 'string') {
+      if (typeof a === 'string' && (plain || a !== "'")) {
         const mate = matches?.get(i);
         if (mate !== undefined) {
           // Only the content between these two delimiters sets their height.
@@ -626,7 +636,7 @@ export class Layout {
           continue;
         }
         const part = leaf(a, style, mathStyle);
-        if (style === 'text' && typeof row[i - 1] === 'string') {
+        if ((style === 'text' || style === 'operatorname') && typeof row[i - 1] === 'string') {
           const kern = textKern.get(row[i - 1] + a);
           if (kern) part.style.marginInlineStart = kern + 'em';
         }
@@ -663,6 +673,8 @@ export class Layout {
             (matches?.get(i - 1) ?? -1) > i ||
             (typeof prev === 'string' && /^[=<>≤≥≠≈≡→⇒∈,:;(+−±∓×÷⋅]$/.test(glyph(prev))));
         if (unary) part.classList.add('fm-unary');
+        // The baseline marker makes a leading relation look like an infix.
+        if (!i && !path.length && part.localName === 'mo') part.setAttribute('lspace', '0em');
         const small = mathStyle === 'script' || mathStyle === 'scriptscript';
         if ((part.localName === 'mo' && small) || unary) {
           part.setAttribute('lspace', '0em');
@@ -679,26 +691,37 @@ export class Layout {
         }
         items.push(part);
         target.append(part);
-      } else if (a.name === '_' || a.name === '^') {
-        const start = i;
+      } else if (a === "'" || a.name === '_' || a.name === '^') {
         const left =
           !target.lastElementChild || target.lastElementChild === base
             ? m('mspace', [], { width: '.12em' })
             : (target.lastElementChild as MathMLElement);
         const scripts: Record<string, MathMLElement> = {};
+        const size = scriptStyle(mathStyle);
         for (;;) {
-          const n = row[i] as Structure;
-          const child = this.row(n.slots[0], [...path, i, 0], scriptStyle(mathStyle));
-          scripts[n.name] = child;
-          items.push(child);
+          const n = row[i];
+          if (n === "'") {
+            // Match New CM's double and triple prime advances while keeping
+            // each apostrophe a separate caret stop in the parent row.
+            const sup = (scripts['^'] ??= m('mrow', [], { 'data-math-style': size }));
+            const mark = m('mo', ['′'], { stretchy: 'false', lspace: '0em', rspace: '0em' });
+            if (sup.childElementCount)
+              mark.style.marginInlineStart = size === 'script' ? '-0.167em' : '-0.189em';
+            sup.append(mark);
+            items.push(mark);
+          } else if (typeof n !== 'string') {
+            const child = this.row(n.slots[0], [...path, i, 0], size);
+            scripts[n.name] = child;
+            items.push(child);
+          }
           const next = row[i + 1];
-          if (
-            i > start ||
-            !next ||
-            typeof next === 'string' ||
-            next.name !== (a.name === '^' ? '_' : '^')
-          )
-            break;
+          if (next === "'" && !plain) {
+            if (scripts['^'] && n !== "'") break;
+          } else if (
+            typeof next !== 'object' ||
+            (next.name !== '^' && next.name !== '_') ||
+            scripts[next.name]
+          ) break;
           i++;
         }
         const limits = defaultLimits(left.dataset.operator ?? '', mathStyle);
@@ -767,8 +790,14 @@ export class Layout {
     if (name === 'overunderset') return m('munderover', [children[2], children[1], children[0]]);
     if (name === 'prescript')
       return m('mmultiscripts', [children[2], m('mprescripts'), children[1], children[0]]);
-    if (name === 'bra') return m('mrow', [bracket('\\langle'), children[0], bracket('|')]);
-    if (name === 'ket') return m('mrow', [bracket('|'), children[0], bracket('\\rangle')]);
+    // The lowercase braket macros use fixed-size delimiters.
+    if (name === 'bra' || name === 'ket') {
+      const [left, right] = name === 'bra' ? ['\\langle', '|'] : ['|', '\\rangle'];
+      const pair = m('mrow', [bracket(left, false), children[0], bracket(right, false)]);
+      // TeX suppresses inner-atom spacing in scripts.
+      if (mathStyle !== 'script' && mathStyle !== 'scriptscript') pair.classList.add('fm-inner');
+      return pair;
+    }
     if (name === 'braket' || name === 'expval')
       return m('mrow', [
         bracket('\\langle'),
@@ -867,7 +896,7 @@ export class Layout {
       table.classList.add('fm-' + name);
       const pair = gridBrackets[name];
       if (!pair) return table;
-      const [left, right] = pair.map(bracket);
+      const [left, right] = pair.map((sign) => bracket(sign));
       // TeX's delimiter factor and shortfall for a centered 10pt array.
       // Leave tall or nested cells to MathML when the strut is insufficient.
       if (!table.querySelector('mfrac, ' + tallMath)) {
@@ -894,9 +923,9 @@ export class Layout {
         const signs = [bracket('('), bracket(')')];
         if (mathStyle === 'display') {
           for (const sign of signs) sign.setAttribute('minsize', '2.99em');
-        } else if (!fraction.querySelector('mfrac, ' + tallMath) && fractionFenceVariant(fraction) === 0) {
-          // A compact stack with a short numerator and shallow denominator
-          // fits New CM's 1.09em variant, just like a fenced fraction.
+        } else if (mathStyle !== 'full-inline' && !fraction.querySelector('mfrac, ' + tallMath)) {
+          // Unlike a fenced fraction, a compact binomial uses the same
+          // 1.09em delimiters for both short and tall letters and digits.
           for (const sign of signs) sign.setAttribute('maxsize', '1.09em');
         }
         return m('mrow', [signs[0], fraction, signs[1]], { class: 'fm-binom' });

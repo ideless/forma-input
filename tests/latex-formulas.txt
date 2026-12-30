@@ -21,6 +21,7 @@ f^2+T_i+V_n^2+Y^k
 \alpha^2+\beta^2=\gamma^2
 (x+y)^n=\sum_{k=0}^n\binom{n}{k}x^ky^{n-k}
 # Fractions
+1/2
 \frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}
 \frac{1+x^2}{1-x^2}
 \frac{\frac{a}{b}}{\frac{c}{d}}
@@ -66,6 +67,7 @@ a\,b\:c\;d\!e\quad f
 \left[\frac{1}{1+x}\right]_0^1
 \left\{\frac{x}{y}\right\}
 \left\langle u,v\right\rangle
+\ket{\psi}
 \left|x-y\right|\le|x|+|y|
 \left\lfloor x\right\rfloor+\left\lceil y\right\rceil
 \left(\sum_{k=1}^n a_k\right)^2
@@ -113,3 +115,99 @@ A\xleftharpoonup{abc}B\xrightharpoondown{x}C
 A\xrightleftharpoons[k_2]{k_1}B
 A\xleftrightharpoons[b]{a+b+c}B
 X\xrightarrow{\text{composition}}Y
+# Connected Erdős–Rényi graphs
+np\to c
+\gamma(c)
+\gamma(0)>0.76
+n>2
+p=c/n
+c>0
+G(n,p)
+p>0
+p=o(1)
+\mathcal V(G)
+\gamma:[0,\infty]\to(0,1]
+np\to c\in[0,\infty]
+np
+np\to\infty
+n(np)^2e^{-2np}\to0
+x=np
+m=|E(G)|
+d_G=\dim_{\mathbb C}W_G
+\Delta(G)\ge3
+8/(9m)
+d_G\pm1
+d_G\ge2
+H_p\ket{\psi_0}
+\ket{\psi_0}
+m\le\binom n2
+\mu(c)=c/(e^c-1)
+0<c<\infty
+\mu(0)=1
+\mu(\infty)=0
+u=\mu(c)
+\mathcal T_u
+(u)
+x\to c<\infty
+T_v
+1-|C|/n\to u
+o_{\mathbb P}(n)
+n-|C|
+u>0
+\Pr(\operatorname{Poisson}(u)\ge3)>0
+x\le640\ln n
+x\le n/2
+a=n-o_{\mathbb P}(n)
+W_G
+2^{n-1}
+H_p
+2^{a-1}\le d_G\le2^{n-1}
+(n-1)x/2
+m>n
+h(\mathcal T_0)=0
+nx^2e^{-2x}\to0
+x\ge\tfrac12\ln n
+x^2
+q=1-p
+s\le n/2
+\Pr(B)b^2
+(p/b)^2
+2n-5
+a=n
+d_G=2^{n-1}
+\sim x^3/6
+O(x^3+n^4p^5)
+o(x^6)
+\sigma_G^2=1
+\mathcal V(G)=1/(2^{n-1}+1)
+0\le h\le D_*
+h(\mathcal T_1)
+a_t
+p_u(t)=e^{-ul}u^{l-1}/a_t
+0\le u\le1
+s=e^{u(s-1)}
+[0,1]
+u p_u(t)=(ue^{-u})^l/a_t
+\mathcal T_1
+(ue^{1-u})^l
+ue^{1-u}
+T'
+\log_2(\delta(F)\delta(T')/\delta(F\sqcup T'))\ge0
+\lambda=2-\log_2 3
+u=1
+e^{-1}
+1-\log_2(1+1/j)
+j-\log_2(j+1)
+j\ge1
+0,\lambda
+(j-1)\lambda
+(0,1]
+-n
+\mathcal V(G)=2^{-\gamma(c)n+o_{\mathbb P}(n)}, \qquad \gamma(0)>0.76,\quad \gamma(\infty)=1.
+\mathcal V(G)=\frac{1}{2^{n-1}+1}.
+-\log_2\mathcal V(G)=\log_2 d_G+O(\log n).
+\gamma(c)=1-\mathbb E h(\mathcal T_u)
+-\frac1n\log_2\mathcal V(G)=1-\frac1n\sum_v h(T_v)+o_{\mathbb P}(1) \xrightarrow{\mathbb P}\gamma(c).
+1-b\le2\sum_{s\le n/2}\binom{n-1}{s-1}s^{s-2}p^{s-1}q^{s(n-s)} \le2\sum_{s\ge1}e^s x^{s-1}e^{-sx/2}=o(1).
+n\binom{n-1}{2}(p/b)^2q^{2n-5}=O(nx^2e^{-2x})=o(1).
+\gamma(0)\ge 1+(1-\lambda/2)\mathbb E[J(J-1)]-\mathbb E D_*(\mathcal T_1) \ge1+(1-\lambda/2)e^{-2}-0.204/0.592>0.7625.

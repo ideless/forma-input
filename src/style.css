@@ -99,11 +99,14 @@ mrow[data-math-style]
   + :is(mo[data-operator], :has(> mo[data-operator])) {
   margin-inline-start: -0.1667em;
 }
-/* Thin space between a named operator and its argument. */
-:is(mi, mn, msup, msub, msubsup, .fm-unary):not(.fm-function) + .fm-function {
+/* Thin space next to named operators and inner atoms such as bra and ket. */
+:is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup, .fm-unary):not(.fm-function)
+  + :is(.fm-function, .fm-inner),
+.fm-inner + .fm-inner {
   margin-inline-start: 0.1667em;
 }
-.fm-function:has(+ :is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup)) {
+:is(.fm-function, .fm-inner):has(+ :is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup, .fm-function)),
+.fm-function:has(+ .fm-inner) {
   margin-inline-end: 0.1667em;
 }
 /* MathML applies the 0.12em stack gap to named operators. TeX uses
