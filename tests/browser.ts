@@ -44,7 +44,8 @@ async function check() {
     const caretBaseline = () => caret().top + caret().height * (0.74 / 0.95);
     // Compare baselines in em, independent of the viewport and device scale.
     const sample = document.createElement('div');
-    sample.style.cssText = 'position:absolute;visibility:hidden;font-size:40px';
+    // Use the report's 80 px/em to limit the impact of pixel rounding on Linux.
+    sample.style.cssText = 'position:absolute;visibility:hidden;font-size:80px';
     document.body.append(sample);
     for (const display of [true, false]) {
       const mode = display ? 'display' : 'inline';
@@ -64,7 +65,7 @@ async function check() {
       );
       verify(
         mode + ' nested powers stop shrinking at scriptscript size',
-        slots.slice(-3).map(size).join() === '28,20,20',
+        slots.slice(-3).map(size).join() === '56,40,40',
       );
       const powers = renderLatex('x^n+(x+y)^n+\\left(\\frac{a}{b}\\right)^n', display);
       sample.replaceChildren(powers);
@@ -102,7 +103,7 @@ async function check() {
       verify(
         mode + ' fraction styles',
         Array.from(fraction.querySelectorAll('mfrac > :first-child'), size).join() ===
-          (display ? '40,28,40' : '28,28,40'),
+          (display ? '80,56,80' : '56,56,80'),
       );
       const binomials = renderLatex('\\binom{n}{k}+\\binom{n-1}{2}', display);
       sample.replaceChildren(binomials);
