@@ -95,17 +95,19 @@ mrow[data-math-style] :is(mi, mn, mo[stretchy='false']):not(.fm-function, [data-
    TeX inserts just one, and none after an opening fence or relation. */
 mrow[data-math-style]
   :is(mo:not(.fm-unary), :has(> mo[data-operator]))
-  + :is(mo[data-operator], :has(> mo[data-operator])) {
+  + :is(mo[data-operator], :has(> mo[data-operator])),
+:is(mo[data-operator], :has(> mo[data-operator])) + .fm-open {
   margin-inline-start: -0.1667em;
 }
 /* Thin space next to named operators and inner atoms such as bra and ket. */
 :is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup, .fm-unary):not(.fm-function)
   + :is(.fm-function, .fm-inner),
-.fm-inner + .fm-inner {
+:is(.fm-inner, [data-pair]) + .fm-inner {
   margin-inline-start: 0.1667em;
 }
 :is(.fm-function, .fm-inner):has(+ :is(mi, mn, mfrac, msqrt, mroot, msup, msub, msubsup, .fm-function)),
-.fm-function:has(+ .fm-inner) {
+.fm-function:has(+ .fm-inner),
+.fm-function:has(+ mtext + .fm-inner) {
   margin-inline-end: 0.1667em;
 }
 /* MathML applies the 0.12em stack gap to named operators. TeX uses

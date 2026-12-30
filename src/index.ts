@@ -12,6 +12,7 @@ import {
 } from './model.js';
 import {
   parseLatex,
+  parseSource,
   glyphs,
   heights,
   operators,
@@ -118,7 +119,7 @@ export function renderLatex(
   display = true,
   inlineFractions?: Options['inlineFractions'],
 ) {
-  const math = new Layout().render(parseLatex(value), display, inlineFractions);
+  const math = new Layout().render(parseSource(value, true), display, inlineFractions);
   math.classList.add('fm-math');
   return math;
 }

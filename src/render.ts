@@ -51,14 +51,44 @@ function bracket(s: string, stretchy = true) {
   });
 }
 // Chromium stretches to the full symmetric height and reserves the widest
-// variant. TeX allows 10% shortfall. For a single level of fractions the
-// New CM variants depend on the numerator height and denominator depth.
-// Leave arbitrary nested structures to native MathML.
+// variant. TeX allows 10% shortfall. Cap the height and advance together
+// using New CM's vertical variants (widths in thousandths of an em).
 const fenceWidths: Record<string, number[]> = {
-  '(': [422, 458, 523, 597, 663],
-  '[': [340, 417, 444, 472, 499],
-  '{': [540, 583, 624, 667, 707],
+  '(': [422, 458, 523, 597, 663, 736, 875],
+  '[': [340, 417, 444, 472, 499, 528, 667],
+  '{': [540, 583, 624, 667, 707, 750, 902],
 };
+const fenceSizes = [1.09, 1.19, 1.44, 1.79, 2.09, 2.39, 2.99];
+const openingSign: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+function setFenceVariant(sign: MathMLElement, variant: number) {
+  const char = sign.textContent!;
+  const advances = fenceWidths[openingSign[char] ?? char];
+  if (!advances) return;
+  sign.setAttribute('maxsize', fenceSizes[variant] + 'em');
+  sign.style.maxWidth = advances[variant] / 1000 + 'em';
+  // New CM's taller left square brackets have an italic correction.
+  if (char === '[' && variant >= 3)
+    sign.style.marginInlineEnd = [0.004, 0.007, 0.009, 0.008][variant - 3] + 'em';
+}
+
+function manualFence(size: string, side: string, token: string, path: number[]) {
+  const index = bracketSizes.indexOf(size);
+  const sign = bracket(token);
+  sign.dataset.bracket = path.join();
+  setFenceVariant(sign, [0, 3, 5, 6][index]);
+  const limit = sign.getAttribute('maxsize') ?? [1.2, 1.8, 2.4, 3][index] + 'em';
+  sign.setAttribute('minsize', limit);
+  sign.setAttribute('maxsize', limit);
+  // amsmath sizes \big through \Bigg against a centered strut of 1.2
+  // through 3 times the normal parenthesis height (0.996em). Scripts
+  // attach to that box even when TeX chooses a shorter glyph.
+  const half = [0.6, 0.9, 1.2, 1.5][index] * 0.996;
+  const strut = m('mspace', [], { height: half + 0.25 + 'em', depth: half - 0.25 + 'em' });
+  const box = m('mrow', [strut, sign]);
+  if (side === 'l') box.classList.add('fm-open');
+  return box;
+}
+
 const tallStructures =
   'mtable, msqrt, mroot, mover, munder, munderover, [data-operator], [data-bracket]';
 const tallMath = 'msup, msub, msubsup, ' + tallStructures;
@@ -87,26 +117,28 @@ function sizeFences(pair: MathMLElement) {
   // including simple powers and indices. Chromium otherwise reserves the
   // widest variant and stretches to fit even a small script overhang.
   if (
-    (pair.dataset.pair === '(' || pair.dataset.pair === '[') &&
-    !pair.querySelector('mfrac, msubsup, :is(msub, msup) :is(msub, msup), ' + tallStructures)
+    ['(', '[', '\\{', '|', '\\Vert'].includes(pair.dataset.pair!) &&
+    !pair.querySelector('mfrac, ' + tallStructures)
   ) {
+    if (pair.classList.contains('fm-inner')) {
+      // A power on a boxed inner atom starts 0.5em above the baseline.
+      // A single script line then fits the 1.44em variant.
+      if (pair.querySelector('msubsup, :is(msub, msup) :is(msub, msup)')) return;
+      if (pair.querySelector(':scope > msup.fm-inner')) {
+        for (const sign of [left, right]) setFenceVariant(sign, 2);
+        return;
+      }
+    }
     left.setAttribute('stretchy', 'false');
     right.setAttribute('stretchy', 'false');
     return;
   }
-  const advances = fenceWidths[left.textContent!];
-  if (!advances) return;
+  if (!fenceWidths[left.textContent!]) return;
   const directFractions = pair.querySelectorAll(':scope > mfrac');
   if (!directFractions.length) return;
   if (pair.querySelector('mfrac mfrac, ' + tallMath)) return;
   const variant = Math.max(...Array.from(directFractions, fractionFenceVariant));
-  for (const sign of [left, right]) {
-    sign.setAttribute('maxsize', [1.09, 1.19, 1.44, 1.79, 2.09][variant] + 'em');
-    sign.style.maxWidth = advances[variant] / 1000 + 'em';
-  }
-  // New CM's taller left square brackets have an italic correction.
-  if (left.textContent === '[' && variant >= 3)
-    left.style.marginInlineEnd = variant === 3 ? '0.004em' : '0.007em';
+  for (const sign of [left, right]) setFenceVariant(sign, variant);
 }
 
 const gridBrackets: Record<string, string[]> = {
@@ -139,7 +171,7 @@ const italicCorrection: Record<string, number[]> = {
   W: [132, 125, 98], X: [51, 24], Y: [209, 209, 193], Z: [68, 47],
   b: [14], c: [25, 12], d: [24, 8], f: [90, 75, 36], g: [25, 7], j: [13], k: [15], o: [12], p: [15],
   q: [34, 15], r: [13, 10, 9], v: [11], w: [3], y: [28, 9], z: [30, 3],
-  '∂': [63, 52, 21], 𝛽: [36, 12], 𝛾: [53, 39, 4], 𝛿: [36, 10], 𝜁: [64, 34], 𝜂: [27, 6], 𝜃: [14],
+  '∂': [63, 52, 21], ℓ: [9], 𝛽: [36, 12], 𝛾: [53, 39, 4], 𝛿: [36, 10], 𝜁: [64, 34], 𝜂: [27, 6], 𝜃: [14],
   𝜈: [58, 42], 𝜉: [36, 4], 𝜊: [12], 𝜋: [25, 4], 𝜌: [13], 𝜍: [74, 52, 4], 𝜎: [24, 4],
   𝜏: [102, 83, 39], 𝜐: [12], 𝜓: [12], 𝜔: [10], 𝜙: [5], 𝜚: [13], 𝜛: [17],
 };
@@ -164,6 +196,16 @@ const subKern: Record<string, number> = {
   𝒜: -40, ℬ: -60, 𝒞: -100, 𝒟: -150, ℰ: -90, ℱ: -350, 𝒢: -80, ℋ: -160, ℐ: -180,
   𝒥: -150, 𝒦: -150, ℒ: -100, ℳ: -100, 𝒩: -200, 𝒪: -80, 𝒫: -250, 𝒬: -60, ℛ: -60,
   𝒮: -60, 𝒯: -300, 𝒰: -100, 𝒱: -250, 𝒲: -220, 𝒳: -140, 𝒴: -140, 𝒵: -40,
+};
+
+// New CM math kerns before punctuation, in thousandths of an em.
+// prettier-ignore
+const commaKern: Record<string, number> = {
+  F: -80, G: -80, H: -80, I: -80, J: -60, K: -80, N: -80, O: -80, P: -60,
+  Q: -80, T: -40, U: -80, W: -80,
+};
+const periodKern: Record<string, number> = {
+  ...commaKern, B: -20, C: -20, D: -60, F: -60, G: -40, I: -40,
 };
 
 // FormaText GPOS kerning between Latin letters, in thousandths of an em.
@@ -358,6 +400,7 @@ function attachScripts(
   limits: boolean,
 ) {
   const named = base.classList.contains('fm-function');
+  const inner = base.classList.contains('fm-inner');
   const integral = /^[∫-∰]$/.test(base.textContent!) && !!base.dataset.operator;
   const scale = style === 'scriptscript' ? 1 : style === 'script' ? 0.5 / 0.7 : 0.7;
   if (limits) {
@@ -396,6 +439,7 @@ function attachScripts(
     'm' + (sub ? (limits ? 'under' : 'sub') : '') + (sup ? (limits ? 'over' : 'sup') : '');
   const el = m(tag, [base, ...(sub ? [sub] : []), ...(sup ? [sup] : [])]);
   if (named) el.classList.add('fm-function');
+  if (inner) el.classList.add('fm-inner');
   if (integral) {
     // TeX centers stacked limits on the advance including the correction,
     // then offsets them in opposite directions by half that correction.
@@ -513,14 +557,6 @@ function leaf(a: string, style: string, mathStyle: MathStyle) {
   if (a === '\\middle|') return bracket('|');
   const side = explicitSide(a);
   if (side) return bracket(side[2]);
-  const fixed = sizedBracket.exec(a);
-  if (fixed && /^(?:[()[\]|/]|\\[\w{}]+)$/.test(fixed[3])) {
-    const el = bracket(fixed[3]);
-    const size = [1.2, 1.8, 2.4, 3][bracketSizes.indexOf(fixed[1])] + 'em';
-    el.setAttribute('minsize', size);
-    el.setAttribute('maxsize', size);
-    return el;
-  }
   if (a === '\\varlimsup' || a === '\\varliminf')
     return m(
       a.endsWith('sup') ? 'mover' : 'munder',
@@ -609,7 +645,10 @@ export class Layout {
           // Only the content between these two delimiters sets their height.
           // Keep the item indices flat for pointer hits, selection and scripts.
           if (mate > i) {
-            const group = m('mrow', [], { 'data-pair': a });
+            const side = explicitSide(a);
+            const group = m('mrow', [], { 'data-pair': side?.[2] ?? a });
+            if (side && mathStyle !== 'script' && mathStyle !== 'scriptscript')
+              group.classList.add('fm-inner');
             groups.push(target);
             target.append(group);
             target = group;
@@ -622,6 +661,13 @@ export class Layout {
             sizeFences(target);
             target = groups.pop()!;
           }
+          continue;
+        }
+        const fixed = !plain && sizedBracket.exec(a);
+        if (fixed && /^(?:[()[\]|/]|\\[\w{}]+)$/.test(fixed[3])) {
+          const box = manualFence(fixed[1], fixed[2], fixed[3], [...path, i]);
+          items.push(box);
+          target.append(box);
           continue;
         }
         const f =
@@ -661,16 +707,24 @@ export class Layout {
         if (arrowNames.has(a) && !style) part.dataset.arrow = [...path, i].join();
         if (a.startsWith(drawingStart)) part.dataset.drawing = [...path, i].join();
         if (this.editable && explicitSide(a)?.[2] === '.') part.classList.add('fm-null-delimiter');
-        if (sizedBracket.test(a) && part.hasAttribute('minsize'))
-          part.dataset.bracket = [...path, i].join();
         if (a.startsWith('\\') && operators.includes(a.slice(1)))
           this.markOperator(part, [...path, i], a.slice(1));
-        // After a relation, binary operator or punctuation, a sign is unary.
         const prev = row[i - 1];
+        if (!style && typeof prev === 'string' && (a === ',' || a === '.')) {
+          const kern = (a === ',' ? commaKern : periodKern)[prev];
+          if (kern) part.style.marginInlineStart = kern / 1000 + 'em';
+        }
+        // Adjacent relation signs share the outer glue in TeX.
+        if (!plain && prev === ':' && a === '=') {
+          target.lastElementChild!.setAttribute('rspace', '0em');
+          part.setAttribute('lspace', '0em');
+        }
+        // After a relation, binary operator or punctuation, a sign is unary.
         const unary =
           ['-', '+', '\\pm', '\\mp'].includes(a) &&
           (i === 0 ||
             (matches?.get(i - 1) ?? -1) > i ||
+            target.lastElementChild?.classList.contains('fm-open') ||
             (typeof prev === 'string' && /^[=<>≤≥≠≈≡→⇒∈,:;(+−±∓×÷⋅]$/.test(glyph(prev))));
         if (unary) part.classList.add('fm-unary');
         // The baseline marker makes a leading relation look like an infix.

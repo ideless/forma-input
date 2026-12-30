@@ -366,6 +366,12 @@ function serializeRow(row: Row, plain: boolean): string {
 
 // Only consume complete structures. Unknown control sequences remain literal atoms.
 export function parseLatex(source: string): Row {
+  return parseSource(source, false);
+}
+
+// The editor normalizes matching scalable delimiters to individual keys.
+// Static rendering needs the original \left and \right for TeX's inner spacing.
+export function parseSource(source: string, preserveSides: boolean): Row {
   const input = source
     .trim()
     .replace(/^\$\$([\s\S]*)\$\$$/, '$1')
@@ -387,7 +393,7 @@ export function parseLatex(source: string): Row {
       const item = atom(depth + 1, plain);
       // Ordinary matched pairs remain editable character by character.
       // Preserve explicit direction for one-sided or asymmetric fences.
-      const side = typeof item === 'string' && explicitSide(item);
+      const side = !preserveSides && typeof item === 'string' && explicitSide(item);
       if (side && side[1] === 'left') opens.push(row.length);
       else if (side && opens.length) {
         const open = opens.pop()!;

@@ -211,3 +211,39 @@ j\ge1
 1-b\le2\sum_{s\le n/2}\binom{n-1}{s-1}s^{s-2}p^{s-1}q^{s(n-s)} \le2\sum_{s\ge1}e^s x^{s-1}e^{-sx/2}=o(1).
 n\binom{n-1}{2}(p/b)^2q^{2n-5}=O(nx^2e^{-2x})=o(1).
 \gamma(0)\ge 1+(1-\lambda/2)\mathbb E[J(J-1)]-\mathbb E D_*(\mathcal T_1) \ge1+(1-\lambda/2)e^{-2}-0.204/0.592>0.7625.
+# Conditional Haar variance via rooted cyclic dimensions
+G\sim G(n,p)
+np\to c\in(0,\infty]
+\mu(c)=\frac{c}{e^c-1}\quad(c<\infty),\qquad \mu(\infty)=0.
+B_G=\sum_{v\in V(G)}X_v
+P_G=\sum_{uv\in E(G)}Z_uZ_v
+W_G=\operatorname{alg}(I,B_G,P_G)\ket{+}^{\otimes n}
+d_G=\dim W_G
+d_{T,v}=\dim\!\left(\operatorname{alg}(I,B_T,P_T,X_v)\ket{+}^{\otimes |T|}\right).
+A=\{v\in C:\{v\}\cup N_{G[C]}(v)\subseteq S\}.
+\frac{|C|}{n}\xrightarrow{\mathbb P}1-\mu(c), \qquad |C\setminus A|=o_{\mathbb P}(n).
+|C\setminus A|=o_{\mathbb P}(n)
+2^{|A|-1}\prod_{v\in A}d_{T_v,v} \le d_G\le 2^{|C|-1}\prod_{v\in C}d_{T_v,v}.
+h(T)=\sum_i\bigl(1+\log_2 d_{T_i,\rho_i}\bigr)-\log_2 d_{T,\rho}.
+H(T):=\sum_{u\in T}h(T_u)=|T|-1-\log_2 d_{T,\rho}.
+0\le H(T)\le |T|-1
+\operatorname{Poisson}(u)
+|C|/n\to1-u
+|f(T)|\le K|T|
+\frac{1}{|C|}\sum_{v\in C}f(T_v) \xrightarrow{\mathbb P}\mathbb E f(\mathcal T_u).
+\ell(u)=\mathbb E h(\mathcal T_u)
+\ell\left(0\right)=0,\qquad\ell\left(u\right)\le\frac{51}{296}\bigl(ue^{1-u}\bigr)^{2}.
+\mathcal V(G)=2^{-\gamma(c)n+o_{\mathbb P}(n)}, \qquad \gamma(c)=1-\mathbb E h(\mathcal T_{\mu(c)}).
+\gamma(c)\ge 1-\frac{51}{296}\bigl(\mu(c)e^{1-\mu(c)}\bigr)^2>0.8277.
+|C|/n\to 1-\mu
+\frac1n\sum_{v\in C\setminus A}|T_v| \le K\frac{|C\setminus A|}{n} +\frac1n\sum_{v\in C}|T_v|\mathbf 1_{\{|T_v|>K\}}.
+(1-\mu)\mathbb E[|\mathcal T_\mu|\mathbf 1_{\{|\mathcal T_\mu|>K\}}]
+\mathbb E|\mathcal T_\mu|=1/(1-\mu)
+1+\log_2 d_{T_v,v}=|T_v|-H(T_v)
+0\le n-1-\sum_{v\in C}H(T_v)-\log_2 d_G \le \sum_{v\in C\setminus A}|T_v|=o_{\mathbb P}(n).
+H(T)\le |T|
+\frac{\log_2 d_G}{n} \xrightarrow{\mathbb P}1-(1-\mu)\mathbb E H(\mathcal T_\mu).
+\mathbb E H(\mathcal T_\mu)=\mathbb E h(\mathcal T_\mu)+\mu\,\mathbb E H(\mathcal T_\mu).
+(1-\mu)\mathbb E H(\mathcal T_\mu)=\ell(\mu)
+|A|-1\le\log_2 d_G\le n-1
+\log_2 d_G/n\to 1

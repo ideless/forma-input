@@ -77,6 +77,20 @@ async function check() {
         mode + ' a simple parenthesis takes a normal power, while a tall fence raises it',
         Math.abs(grouped - plain) < 0.02 * size(powers) && tall < grouped - 0.05 * size(powers),
       );
+      const manual = renderLatex('\\bigl(x\\bigr)^2', display);
+      sample.replaceChildren(manual);
+      const manualSigns = Array.from(manual.querySelectorAll('[data-bracket]'), (sign) =>
+        sign.getBoundingClientRect(),
+      );
+      const power = manual.querySelector('msup > :last-child > mspace')!.getBoundingClientRect();
+      const origin = manual.querySelector('mspace')!.getBoundingClientRect();
+      verify(
+        mode + ' manual fences keep the same variant and raise the power on the closing side',
+        manualSigns.length === 2 &&
+          manualSigns.every((r) => Math.abs(r.width / size(manual) - 0.422) < 0.01) &&
+          Math.abs(manualSigns[0].top - manualSigns[1].top) < 1 &&
+          Math.abs((origin.top - power.top) / size(manual) - 0.598) < 0.02,
+      );
       const primes = renderLatex("T''_i+T_i'+\\text{it's}", display);
       sample.replaceChildren(primes);
       verify(
@@ -191,6 +205,12 @@ async function check() {
         ['H_p\\ket{\\psi_0}', 3.218],
         ['\\ket{\\psi}', 1.33],
         ['\\bra{\\psi}', 1.33],
+        ['\\operatorname{alg}(I,B_G,P_G)\\ket{+}^{\\otimes n}', 8.704],
+        ['\\dim\\!\\left(\\operatorname{alg}(I,B_T,P_T,X_v)\\ket{+}^{\\otimes |T|}\\right)', 13.494],
+        ['\\mathbf 1_{\\{|T_v|>K\\}}', 3.821],
+        ['\\ell\\left(0\\right)=0,\\qquad\\ell\\left(u\\right)', 8.092],
+        ['H(T):=\\sum_{u\\in T}h(T_u)', display ? 8.146 : 9.258],
+        ['\\sum_i\\bigl(1+\\log_2 d_{T_i,\\rho_i}\\bigr)', display ? 8.202 : 8.153],
         ['A\\xrightarrow[g]{f}B', 3.09],
         ['A\\xRightarrow{f}B\\xLeftarrow{g}C', 5.714],
         ['X\\xleftarrow{a+b+c}Y', 5.01],
