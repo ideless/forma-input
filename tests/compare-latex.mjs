@@ -67,10 +67,14 @@ ${preamble}
 const [{ output }] = await build({
   build: { write: false, lib: { entry: 'src/index.ts', name: 'forma', formats: ['iife'] } },
 });
-const css = read('src/style.css').replace(
+const formaCss = read('src/style.css').replace(
   /\.\/fonts\/[\w-]+\.otf/g,
   (font) => 'data:font/otf;base64,' + readFileSync('src/' + font).toString('base64'),
 );
+// On macOS, Chromium's default smoothing adds stroke coverage that the
+// benchmark counts as excess ink against Poppler. Keep this out of the package CSS.
+const css = `${formaCss}
+.fm-math { -webkit-font-smoothing: antialiased; }`;
 
 await compareInk(samples, css, output[0].code);
 

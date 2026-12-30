@@ -53,7 +53,6 @@
 .fm-math,
 .fm-glyph {
   font-family: FormaMath, FormaMathFallback, math;
-  -webkit-font-smoothing: antialiased;
   line-height: normal;
   font-weight: normal;
   font-style: normal;
