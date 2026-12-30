@@ -10,6 +10,8 @@ Toggle **Inline math** below the editor to switch the formula and examples betwe
 
 The playground is temporary. Copy the LaTeX before refreshing or closing. Undo can recover an expression replaced by a preset during the same session.
 
+Open the [LuaLaTeX comparison](https://ideless.github.io/forma/latex.html) to compare Forma and LuaLaTeX side by side. Select an overlay to inspect the differences up close.
+
 ## Embed with a bundler
 
 Install directly from GitHub in your application directory.
@@ -87,7 +89,7 @@ Run **npm ci** in this directory with Node.js 24, then choose a script. For brow
 
 ### GitHub Pages
 
-In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The [workflow](https://github.com/ideless/forma/blob/main/.github/workflows/pages.yml) runs the Node, package and browser tests on pull requests and pushes to `main`. Successful runs on `main` deploy only `demo-dist/`. To redeploy, run **Test and deploy demo** manually on `main` from the Actions tab.
+In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. The [workflow](https://github.com/ideless/forma/blob/main/.github/workflows/pages.yml) runs the Node, package and browser tests on pull requests and pushes to `main`. Successful runs on `main` also generate the LuaLaTeX report and deploy the playground and report from `demo-dist/`. To redeploy, run **Test and deploy demo** manually on `main` from the Actions tab.
 
 ## Scope
 

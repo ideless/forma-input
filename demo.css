@@ -80,6 +80,10 @@ header .wrap {
   letter-spacing: -0.9px;
   gap: 9px;
 }
+.examples a {
+  color: #244bb7;
+  text-underline-offset: 3px;
+}
 .sub {
   color: #69748b;
   border-left: 1px solid #d7dce6;

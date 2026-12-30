@@ -26,6 +26,8 @@ header .wrap, .brand, button, form, .switch, .legend, footer {
 }
 header .wrap { height: 68px; }
 .brand {
+  color: inherit;
+  text-decoration: none;
   gap: 9px;
   font-size: 23px;
   font-weight: 680;

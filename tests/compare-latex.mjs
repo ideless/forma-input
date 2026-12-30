@@ -259,9 +259,9 @@ const html = `<!doctype html><html lang="en"><meta charset="utf-8">
 <style>${css}
 ${read('tests/latex-report.css')}</style>
 <header><div class="wrap">
-  <div class="brand">
+  <a class="brand" href="https://ideless.github.io/forma/" aria-label="Forma formula playground">
     <img src="${icon}" alt="">Forma
-  </div>
+  </a>
   <h1>LaTeX comparison</h1>
   <button id="help" aria-label="Scoring guide">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.2"/></svg>
