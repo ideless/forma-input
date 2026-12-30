@@ -1,6 +1,8 @@
 # Forma Input
 
-An embeddable TypeScript formula editor with no runtime package dependencies. A structured expression tree drives editing, native MathML handles layout, and bundled New Computer Modern fonts provide the math and text glyphs. The host receives LaTeX.
+Forma Input is a shameless copy of [Mathcha](https://www.mathcha.io/)'s formula editor, adapted for embedding in web apps.
+
+It's written in TypeScript and has no runtime package dependencies. A structured expression tree drives editing, native MathML handles layout, and bundled New Computer Modern fonts provide the math and text glyphs. The host receives LaTeX.
 
 ## Try it
 
