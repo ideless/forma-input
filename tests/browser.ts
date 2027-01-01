@@ -902,6 +902,28 @@ async function check() {
     checkIndex('denominator index is inside the line box', find('[data-row="0,1"] mroot'));
     verify('index stays below the fraction line', row('0,1,0,1').top >= row('0,1').top - 1);
     click('#new');
+    for (const shortcut of ['^', '_']) {
+      type('x_i' + shortcut + '2');
+      verify(
+        'nested ' + shortcut,
+        value() === 'x_{i' + shortcut + '{2}}' && !!find(shortcut === '^' ? 'msub msup' : 'msub msub'),
+      );
+      click('#new');
+    }
+    type('\\prod');
+    key('Enter', true);
+    type('n');
+    key('Tab');
+    type('i');
+    key('Home');
+    key('Backspace');
+    verify('preview lower limit deletion', !!find('.fm-danger'));
+    key('Backspace');
+    verify('retain upper limit', value() === '\\prod^{n}' && !!find('.fm-optional'));
+    key('Backspace');
+    key('Backspace');
+    verify('retain operator', value() === '\\prod' && !!find('[data-operator]'));
+    click('#new');
     type('\\sum');
     key('Enter', true);
     type('n');

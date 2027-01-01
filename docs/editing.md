@@ -30,12 +30,13 @@ For Fraktur, type `\mathfrak`, press Enter, type `sl`, then press Tab to leave t
 | Type an opening parenthesis, bracket or brace with a selection | Surround the selection and continue after the closing delimiter. |
 | Parentheses button or **\paren** then Enter | Insert a pair with the caret between the two sides. Use Right Arrow to cross the closing parenthesis. |
 | **\lparen** and **\rparen** | Insert individual fixed-height parentheses. |
-| ^ or _ | Open a superscript or subscript. |
+| ^ or _ | Open a superscript or subscript inside the current expression. To pair scripts on the same base, press Right at the end of the first script before typing the second shortcut. |
 | / | Keep a literal slash. The fraction button and **\frac** create a stacked fraction. |
 | Tab or Shift+Tab | Navigate slots. At the outer row, follow normal browser focus order. |
 | Arrows | Navigate nested expressions. Move vertically between fraction rows, paired scripts or matrix cells. |
 | Click, drag or Shift+Arrow | Position the caret or select content. Dragging between numerator and denominator selects the fraction. |
 | Double-click | Select the current row, such as one numerator or one matrix cell. Applying **\frac** wraps that content and places the caret before it. |
+| Backspace at the start of an operator limit | Remove just that limit. Press twice if it contains text. Removing the last limit leaves the operator in place. |
 | Backspace at the start of a filled slot | Preview removing the enclosing structure. Repeat to confirm or press Escape to cancel. Backspace just after a structure removes it immediately. |
 | Enter or Shift+Enter in a matrix | Add a row below or a column to the right. Tab advances across cells in row order. |
 | Backspace at the start of a matrix cell | Preview deletion. Tab switches between row and column when both are available. Backspace confirms. |

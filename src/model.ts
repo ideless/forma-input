@@ -419,7 +419,7 @@ function initial(root: Row): State {
 }
 export class Formula {
   state: State;
-  pending?: { dir: number; action: 'parent' | 'degree' | 'label' | 'row-' | 'col-' };
+  pending?: { dir: number; action: 'parent' | 'degree' | 'label' | 'limit' | 'row-' | 'col-' };
   private past: State[] = [];
   private future: State[] = [];
   constructor(value = '') {
@@ -806,14 +806,6 @@ export class Formula {
       return;
     }
     if (c === '^' || c === '_') {
-      const current = this.parent;
-      if (
-        current &&
-        (current.name === '^' || current.name === '_') &&
-        current.name !== c &&
-        this.state.offset === this.row.length
-      )
-        this.exit(1);
       this.command(c === '^' ? 'power' : 'index');
       return;
     }
@@ -970,6 +962,25 @@ export class Formula {
     }
     const parent = this.parent;
     if (!parent) return;
+    if (operators.includes(parent.name)) {
+      if (this.row.length && this.pending?.dir !== dir) {
+        this.pending = { dir, action: 'limit' };
+        return;
+      }
+      this.save();
+      const op = this.parent!;
+      const slot = path.at(-1)!;
+      const other = 1 - slot;
+      if (op.omitted === other && !op.slots[other].length) {
+        this.exit(1);
+        this.row[this.state.offset - 1] = '\\' + op.name;
+      } else {
+        op.slots[slot] = [];
+        op.omitted = slot;
+        this.move(point([...path.slice(0, -1), other], op.slots[other].length));
+      }
+      return;
+    }
     if (this.pending?.dir === dir) {
       if (this.pending.action === 'degree' || this.pending.action === 'label') {
         this.save();
@@ -979,7 +990,7 @@ export class Formula {
         this.move(point([...path.slice(0, -1), 0], 0));
         return;
       }
-      if (this.pending.action !== 'parent') {
+      if (this.pending.action === 'row-' || this.pending.action === 'col-') {
         this.grid(this.pending.action);
         return;
       }

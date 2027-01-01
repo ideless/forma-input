@@ -624,11 +624,13 @@ export class FormulaInput {
     if (s.pending) {
       const { action, dir } = s.pending;
       const key = dir < 0 ? 'Backspace' : 'Delete';
-      if (action === 'degree' || action === 'label') {
+      if (action === 'degree' || action === 'label' || action === 'limit') {
         const part =
           action === 'degree'
             ? 'root index'
-            : (braceScript(s.parent!.name) ? s.parent!.name : 'arrow') + ' label';
+            : action === 'limit'
+              ? 'limit'
+              : (braceScript(s.parent!.name) ? s.parent!.name : 'arrow') + ' label';
         this.warning.textContent = key + ' again to remove the ' + part + ' · Esc to cancel';
         line.el.classList.add('fm-danger');
       } else if (action === 'parent') {

@@ -140,9 +140,52 @@ test('compound shortcuts can be undone and entered after structures', () => {
   assert.equal(f.value, '\\sqrt{x}\\leftarrow a');
   assert.equal(f.canRedo, false);
 });
+test('scripts typed inside a subscript stay nested', () => {
+  for (const key of ['^', '_']) {
+    const f = new Formula();
+    for (const c of 'x_i' + key + '2') f.type(c);
+    assert.equal(f.value, 'x_{i' + key + '{2}}');
+    f.horizontal(1);
+    f.type('j');
+    assert.equal(f.value, 'x_{i' + key + '{2}j}');
+  }
+});
+
+test('removing operator limits preserves the other limit and the operator', () => {
+  const f = new Formula('a\\sum_{i}^{n}+b');
+  f.move({ path: [1, 1], offset: 0 });
+  f.remove(-1);
+  assert.equal(f.pending.action, 'limit');
+  f.remove(-1);
+  assert.equal(f.value, 'a\\sum^{n}+b');
+  f.remove(-1);
+  assert.equal(f.value, 'a\\sum^{}+b');
+  f.remove(-1);
+  assert.equal(f.value, 'a\\sum+b');
+  f.history();
+  assert.equal(f.value, 'a\\sum^{}+b');
+  f.history();
+  f.history();
+  assert.equal(f.value, 'a\\sum_{i}^{n}+b');
+});
+
+test('empty upper limit can be removed without deleting the lower limit', () => {
+  const f = new Formula('\\prod\\limits_{k}^{}');
+  f.move({ path: [0, 0], offset: 0 });
+  f.remove(-1);
+  assert.equal(f.value, '\\prod\\limits_{k}');
+  f.remove(1);
+  f.remove(1);
+  assert.equal(f.value, '\\prod');
+});
+
 test('paired script arrows follow their visual positions', () => {
   const f = new Formula('x');
-  for (const c of '_1^2') f.type(c);
+  f.type('_');
+  f.type('1');
+  f.horizontal(1);
+  f.type('^');
+  f.type('2');
   f.vertical(1);
   assert.deepEqual(f.row, ['1']);
   f.vertical(-1);
