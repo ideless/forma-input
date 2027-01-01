@@ -133,6 +133,7 @@ export class FormulaInput {
   private viewport = html('div', 'fm-viewport');
   private field = html('div', 'fm-field');
   private keyboard = html('textarea', 'fm-keyboard');
+  private selectionBox = html('div', 'fm-selection');
   private caret = html('div', 'fm-caret');
   private addDegree = this.slotButton('Add root index', 'fm-add-degree', () =>
     this.model.addRootIndex(),
@@ -182,7 +183,7 @@ export class FormulaInput {
     this.tools.hidden = this.warning.hidden = true;
     this.warning.role = 'status';
     this.gridBar.hidden = true;
-    this.field.append(this.caret, this.keyboard, this.addDegree, this.addLabel, this.addArrow);
+    this.field.append(this.selectionBox, this.caret, this.keyboard, this.addDegree, this.addLabel, this.addArrow);
     this.viewport.append(this.field);
     if (options.toolbar !== false) {
       this.buildBar();
@@ -673,6 +674,27 @@ export class FormulaInput {
     const p = this.model.cursor;
     const box = this.field.getBoundingClientRect();
     const base = this.layout.caret(p);
+    const { lo, hi, state } = this.model;
+    this.selectionBox.hidden = !!state.cells || lo === hi;
+    if (!this.selectionBox.hidden) {
+      // Use the caret height even for thin operators, expanding for tall structures.
+      const { items, el } = this.layout.get(p);
+      const margin = parseFloat(getComputedStyle(el).fontSize) * 0.08;
+      let left = Infinity, right = -Infinity, upper = base.top, lower = base.bottom;
+      for (let i = lo; i < hi; i++) {
+        const rect = items[i].getBoundingClientRect();
+        left = Math.min(left, rect.left);
+        right = Math.max(right, rect.right);
+        upper = Math.min(upper, rect.top);
+        lower = Math.max(lower, rect.bottom);
+      }
+      Object.assign(this.selectionBox.style, {
+        left: left - box.left - margin + 'px',
+        top: upper - box.top - margin + 'px',
+        width: right - left + 2 * margin + 'px',
+        height: lower - upper + 2 * margin + 'px',
+      });
+    }
     const x = this.layout.x(p),
       top = base.top - box.top;
     for (const el of [this.caret, this.keyboard]) {

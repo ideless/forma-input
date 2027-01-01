@@ -454,6 +454,7 @@ math
 }
 .fm-field {
   position: relative;
+  isolation: isolate;
   flex: none;
   white-space: nowrap;
   font-size: var(--fm-size, 32px);
@@ -537,8 +538,11 @@ math mrow:has(> .fm-pmatrix > mtr:only-child, > .fm-pmatrix > mtr:nth-child(2):l
   outline-offset: 2px;
   background: rgba(74, 112, 237, 0.045);
 }
-.fm-selected {
-  background: #bdd5ff !important;
+.fm-selection {
+  position: absolute;
+  pointer-events: none;
+  background: #bdd5ff;
+  z-index: -1;
 }
 .fm-keyboard,
 .fm-caret {
