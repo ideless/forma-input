@@ -48,6 +48,8 @@ test('vertical movement, shift tab, empty and occupied structural deletion', () 
   f.remove(-1);
   f.command('frac');
   f.remove(-1);
+  assert.equal(f.pending.action, 'parent');
+  f.remove(-1);
   assert.deepEqual(f.state.root, []);
 });
 test('matrix resize preserves rows, removes current column and undoes', () => {
@@ -161,6 +163,9 @@ test('removing operator limits preserves the other limit and the operator', () =
   f.remove(-1);
   assert.equal(f.value, 'a\\sum^{}+b');
   f.remove(-1);
+  assert.equal(f.pending.action, 'limit');
+  assert.equal(f.value, 'a\\sum^{}+b');
+  f.remove(-1);
   assert.equal(f.value, 'a\\sum+b');
   f.history();
   assert.equal(f.value, 'a\\sum^{}+b');
@@ -172,6 +177,9 @@ test('removing operator limits preserves the other limit and the operator', () =
 test('empty upper limit can be removed without deleting the lower limit', () => {
   const f = new Formula('\\prod\\limits_{k}^{}');
   f.move({ path: [0, 0], offset: 0 });
+  f.remove(-1);
+  assert.equal(f.pending.action, 'limit');
+  assert.equal(f.value, '\\prod\\limits_{k}^{}');
   f.remove(-1);
   assert.equal(f.value, '\\prod\\limits_{k}');
   f.remove(1);
@@ -218,6 +226,20 @@ test('selecting a complete slot and wrapping it resumes at the front of its nume
   f.type('x');
   assert.equal(f.value, '8\\frac{9}{x}');
 });
+test('empty placeholders require two Backspaces even when every slot is empty', () => {
+  for (const value of ['\\frac{}{}', '\\sqrt{}', 'x^{}']) {
+    const f = new Formula(value);
+    f.move({ path: [f.row.length - 1, 0], offset: 0 });
+    f.remove(-1);
+    assert.equal(f.pending.action, 'parent');
+    assert.equal(f.value, value);
+    f.remove(-1);
+    assert.equal(f.value, value.startsWith('x') ? 'x' : '');
+    f.history();
+    assert.equal(f.value, value);
+  }
+});
+
 test('inside a filled slot the first Backspace can be cancelled or confirmed', () => {
   const f = new Formula('\\frac{7456}{12}');
   f.move({ path: [0, 0], offset: 0 });

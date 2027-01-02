@@ -963,7 +963,7 @@ export class Formula {
     const parent = this.parent;
     if (!parent) return;
     if (operators.includes(parent.name)) {
-      if (this.row.length && this.pending?.dir !== dir) {
+      if ((dir < 0 || this.row.length) && this.pending?.dir !== dir) {
         this.pending = { dir, action: 'limit' };
         return;
       }
@@ -1003,7 +1003,7 @@ export class Formula {
     ) {
       this.pending = { dir, action: 'label' };
       return;
-    } else if (parent.slots.some((row) => row.length) || parent.cols) {
+    } else if (dir < 0 || parent.slots.some((row) => row.length) || parent.cols) {
       const cols = parent.cols;
       this.pending = {
         dir,

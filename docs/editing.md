@@ -36,8 +36,8 @@ For Fraktur, type `\mathfrak`, press Enter, type `sl`, then press Tab to leave t
 | Arrows | Navigate nested expressions. Move vertically between fraction rows, paired scripts or matrix cells. |
 | Click, drag or Shift+Arrow | Position the caret or select content. Dragging between numerator and denominator selects the fraction. |
 | Double-click | Select the current row, such as one numerator or one matrix cell. Applying **\frac** wraps that content and places the caret before it. |
-| Backspace at the start of an operator limit | Remove just that limit. Press twice if it contains text. Removing the last limit leaves the operator in place. |
-| Backspace at the start of a filled slot | Preview removing the enclosing structure. Repeat to confirm or press Escape to cancel. Backspace just after a structure removes it immediately. |
+| Backspace at the start of an operator limit | Press twice to remove just that limit, even when empty. Removing the last limit leaves the operator in place. |
+| Backspace at the start of an empty or filled slot | Preview removing the enclosing structure. Repeat to confirm or press Escape to cancel. Backspace just after a structure removes it immediately. |
 | Enter or Shift+Enter in a matrix | Add a row below or a column to the right. Tab advances across cells in row order. |
 | Backspace at the start of a matrix cell | Preview deletion. Tab switches between row and column when both are available. Backspace confirms. |
 | Drag or Shift-click across cells | Select a rectangle. Shift+Up or Shift+Down starts a range from the keyboard. Shift+Arrow adjusts it. Right-click for row, column and clearing actions. |

@@ -922,6 +922,8 @@ async function check() {
     verify('retain upper limit', value() === '\\prod^{n}' && !!find('.fm-optional'));
     key('Backspace');
     key('Backspace');
+    verify('preview empty upper limit', value() === '\\prod^{}' && !!find('.fm-danger'));
+    key('Backspace');
     verify('retain operator', value() === '\\prod' && !!find('[data-operator]'));
     click('#new');
     type('\\sum');
