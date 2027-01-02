@@ -632,7 +632,13 @@ export class FormulaInput {
             : action === 'limit'
               ? 'limit'
               : (braceScript(s.parent!.name) ? s.parent!.name : 'arrow') + ' label';
-        this.warning.textContent = key + ' again to remove the ' + part + ' · Esc to cancel';
+        const path = s.state.path;
+        const both = action === 'label' && path.at(-1) === 0 && s.parent!.slots[1];
+        if (both) {
+          this.layout.get(point([...path.slice(0, -1), 1], 0)).el.classList.add('fm-danger');
+        }
+        this.warning.textContent =
+          key + ' again to remove ' + (both ? 'both arrow labels' : 'the ' + part) + ' · Esc to cancel';
         line.el.classList.add('fm-danger');
       } else if (action === 'parent') {
         this.warning.textContent = key + ' again to remove this structure · Esc to cancel';

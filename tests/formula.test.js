@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Formula, latex, parseLatex, search, commands } from '../dist/index.js';
+import { arrows } from '../dist/latex.js';
 
 test('slash, suggestion ranking, tab and exit', () => {
   const f = new Formula();
@@ -185,6 +186,37 @@ test('empty upper limit can be removed without deleting the lower limit', () => 
   f.remove(1);
   f.remove(1);
   assert.equal(f.value, '\\prod');
+});
+
+test('removing the required arrow label restores a plain, expandable symbol', () => {
+  for (const name of Object.keys(arrows)) {
+    const plain = name === 'xrightarrow' ? '\\to' : name === 'xlongequal' ? '=' : '\\' + name.slice(1);
+    const f = new Formula('a\\' + name + '{f}+b');
+    f.move({ path: [1, 0], offset: 0 });
+    f.remove(-1);
+    assert.equal(f.pending.action, 'label');
+    f.remove(-1);
+    assert.equal(f.value, 'a' + plain + '+b');
+    assert.deepEqual(f.cursor, { path: [], offset: 2 });
+    f.expandArrow(1);
+    assert.equal(f.value, 'a\\' + name + '[]{}+b');
+  }
+});
+
+test('removing the upper arrow field drops both labels and undo restores them', () => {
+  const f = new Formula('\\sqrt{a\\xrightarrow[g]{f}b}');
+  f.move({ path: [0, 0, 1, 0], offset: 1 });
+  f.remove(1);
+  assert.equal(f.value, '\\sqrt{a\\xrightarrow[g]{f}b}');
+  f.remove(1);
+  assert.equal(f.value, '\\sqrt{a\\to b}');
+  assert.deepEqual(f.cursor, { path: [0, 0], offset: 2 });
+  f.history();
+  assert.equal(f.value, '\\sqrt{a\\xrightarrow[g]{f}b}');
+  f.tab(1);
+  f.remove(-1);
+  f.remove(-1);
+  assert.equal(f.value, '\\sqrt{a\\xrightarrow{f}b}');
 });
 
 test('paired script arrows follow their visual positions', () => {

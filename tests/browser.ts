@@ -625,6 +625,20 @@ async function check() {
       'clicking plus opens both arrow labels',
       value() === '\\xmapsto[b]{a}' && row('0,0').bottom < row('0,1').top,
     );
+    key('Tab', true);
+    key('Home');
+    key('Backspace');
+    verify(
+      'removing the required label previews both labels',
+      !!find('[data-row="0,0"].fm-danger') &&
+        !!find('[data-row="0,1"].fm-danger') &&
+        !!host.querySelector('.fm-warning')?.textContent?.includes('both arrow labels'),
+    );
+    key('Escape');
+    verify('cancel keeps both labels', value() === '\\xmapsto[b]{a}' && !find('.fm-danger'));
+    key('Backspace');
+    key('Backspace');
+    verify('removing both labels keeps the arrow', value() === '\\mapsto' && !!find('[data-arrow]'));
     click('#new');
     type('\\tallymarks');
     key('Enter');

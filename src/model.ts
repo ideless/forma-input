@@ -984,6 +984,13 @@ export class Formula {
     if (this.pending?.dir === dir) {
       if (this.pending.action === 'degree' || this.pending.action === 'label') {
         this.save();
+        // The upper arrow label is required, so removing it also drops any lower label.
+        if (path.at(-1) === 0 && Object.hasOwn(arrows, parent.name)) {
+          this.exit(1);
+          this.row[this.state.offset - 1] =
+            parent.name === 'xrightarrow' ? '\\to' : arrowToken(parent.name);
+          return;
+        }
         const item = this.parent!;
         item.slots.pop();
         if (item.name === 'root') item.name = 'sqrt';
@@ -998,8 +1005,8 @@ export class Formula {
       this.pending = { dir, action: 'degree' };
       return;
     } else if (
-      (braceScript(parent.name) || Object.hasOwn(arrows, parent.name)) &&
-      path.at(-1) === 1
+      Object.hasOwn(arrows, parent.name) ||
+      (braceScript(parent.name) && path.at(-1) === 1)
     ) {
       this.pending = { dir, action: 'label' };
       return;
